@@ -2,7 +2,7 @@
 
 A place to chart the games you've played. Rate games from 1 to 5, write reviews, and keep three lists: **Played**, **Playing**, and **Want to Play**. Community reviews can be sorted so that reviews from people on your own platforms come first.
 
-> **Status:** under active development. The project foundation is in place: the Next.js app, the local database, the health check, design tokens, and the test setup. Features are being added in stages; this README grows with them.
+> **Status:** under active development. The project foundation, database schema, and IGDB game import are in place. Features are being added in stages; this README grows with them.
 
 ## Tech stack
 
@@ -45,7 +45,13 @@ You need [Node.js](https://nodejs.org/) 20.9 or newer and [Docker Desktop](https
    npm run db:migrate:test
    ```
 
-5. Start the app:
+5. Import game data from IGDB. This needs `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET` in `.env` (see [Game data](#game-data) for how to get them):
+
+   ```bash
+   npm run db:import
+   ```
+
+6. Start the app:
 
    ```bash
    npm run dev
@@ -80,6 +86,7 @@ All secrets stay on the server. None are exposed to the browser.
 | `npm run db:migrate`      | Apply pending migrations to `DATABASE_URL`                                                               |
 | `npm run db:migrate:test` | Apply pending migrations to `TEST_DATABASE_URL`                                                          |
 | `npm run db:reset`        | Delete everything in the local dev database and rebuild it (refuses to run against a non-local database) |
+| `npm run db:import`       | Import the 1,500 most-rated games from IGDB into `DATABASE_URL` (add `-- --limit=200` for fewer)         |
 
 ## Database
 
@@ -98,10 +105,24 @@ DATABASE_URL="postgres://..." npm run db:migrate
 Tests live in `tests/`:
 
 - `tests/unit` covers individual functions, such as the API error handler and the color-contrast check that keeps every text color at WCAG AA.
-- `tests/integration` runs against `gaming_atlas_test`. Each test run rebuilds that database from the migrations, and every test starts with empty tables. These tests cover the database rules (one review per user per game, a review's platform must be one the game shipped on, auto-adding a reviewed game to Played, the stats view) and call API route handlers directly. The test setup refuses to run unless `TEST_DATABASE_URL` points at a database on your own machine.
+- `tests/integration` runs against `gaming_atlas_test`. Each test run rebuilds that database from the migrations, and every test starts with empty tables. These tests cover the database rules (one review per user per game, a review's platform must be one the game shipped on, auto-adding a reviewed game to Played, the stats view) and the IGDB import's database writes, and they call API route handlers directly. Tests never call IGDB: the IGDB client is tested against a fake server. The test setup refuses to run unless `TEST_DATABASE_URL` points at a database on your own machine.
 
 The database container must be running for integration tests (`docker compose up -d`).
 
 ## Game data
 
 Game information and cover art are provided by [IGDB](https://www.igdb.com/).
+
+`npm run db:import` copies games into our own database, and the running app only ever reads from there. It never calls IGDB, so pages stay fast and the credentials stay out of the app. The import takes the 1,500 most-rated main games, remakes, and remasters (no DLC, ports, or bundles) that have a cover and at least one platform, along with their genres, platforms, developer, publisher, release date, and summary. It takes a few seconds.
+
+Running it again is safe. Games are matched on their IGDB id and updated in place, and nothing is deleted. Platforms are never removed from a game, because reviews refer to them. A game's URL slug is chosen when it is first imported and never changes afterwards. When two games share a title, the more popular one gets the plain slug (`god-of-war`) and the other gets its release year (`god-of-war-2005`).
+
+IGDB has its own console families (PlayStation, Xbox, Nintendo, ...). The import adds PC (Windows, Mac, Linux, DOS) and Mobile (iOS, Android, Windows Phone) and puts everything else in Other.
+
+**Getting credentials.** IGDB signs in through Twitch:
+
+1. Turn on two-factor authentication for a Twitch account.
+2. Register an application in the [Twitch Developer Console](https://dev.twitch.tv/console). Use any OAuth redirect URL, such as `http://localhost`, and choose the Confidential client type.
+3. Copy the Client ID and a new Client Secret into `.env` as `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET`.
+
+The import script waits at least 250 ms between requests to stay under IGDB's limit of 4 requests per second, and backs off and retries if IGDB still answers "too many requests".

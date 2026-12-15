@@ -18,7 +18,8 @@
     "test:coverage": "vitest run --coverage",
     "db:migrate": "node scripts/migrate.js",
     "db:migrate:test": "node scripts/migrate.js --test",
-    "db:reset": "node scripts/reset-dev.js"
+    "db:reset": "node scripts/reset-dev.js",
+    "db:import": "node scripts/import-igdb.js"
   },
   "dependencies": {
     "@next/env": "16.5.1",
