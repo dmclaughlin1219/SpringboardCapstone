@@ -217,6 +217,11 @@ export async function getGameBySlug(slug, viewerId = null) {
   };
 }
 
+export async function findGameIdBySlug(slug) {
+  const { rows } = await query('SELECT id FROM games WHERE slug = $1', [slug]);
+  return rows[0]?.id ?? null;
+}
+
 // Filter options. gameCount lets the Browse page put common platforms first and leave
 // rarely used ones (most retro systems) behind a "more" control.
 export async function listGenres() {

@@ -20,7 +20,8 @@
     "db:migrate:test": "node scripts/migrate.js --test",
     "db:reset": "node scripts/reset-dev.js",
     "db:import": "node scripts/import-igdb.js",
-    "db:seed": "node scripts/seed.js"
+    "db:seed": "node scripts/seed.js",
+    "db:seed:demo": "node scripts/seed-demo.js"
   },
   "dependencies": {
     "@next/env": "16.5.1",

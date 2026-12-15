@@ -55,7 +55,7 @@ export async function listLibrary(userId, { list = null, page, limit } = {}) {
   return { items: pageResult.rows.map(toEntry), total: countResult.rows[0].total };
 }
 
-async function getEntry(userId, gameId) {
+export async function getEntry(userId, gameId) {
   const { rows } = await query(`${ENTRY_SELECT} WHERE le.user_id = $1 AND le.game_id = $2`, [
     userId,
     gameId,

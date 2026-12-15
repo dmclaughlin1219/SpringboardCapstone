@@ -2,7 +2,7 @@
 
 A place to chart the games you've played. Rate games from 1 to 5, write reviews, and keep three lists: **Played**, **Playing**, and **Want to Play**. Community reviews can be sorted so that reviews from people on your own platforms come first.
 
-> **Status:** under active development. The project foundation, database schema, IGDB game import, account API (register, log in, log out), games API (browse, search, filter, sort, game details), and library, profile, and settings API are in place. Features are being added in stages; this README grows with them.
+> **Status:** under active development. The project foundation, database schema, IGDB game import, account API (register, log in, log out), games API (browse, search, filter, sort, game details), library, profile, and settings API, reviews API, and demo content are in place. Features are being added in stages; this README grows with them.
 
 ## Tech stack
 
@@ -57,7 +57,13 @@ You need [Node.js](https://nodejs.org/) 20.9 or newer and [Docker Desktop](https
    npm run db:seed
    ```
 
-7. Start the app:
+7. Optional: load demo content so the site has reviews to show (see [Demo content](#demo-content)):
+
+   ```bash
+   npm run db:seed:demo
+   ```
+
+8. Start the app:
 
    ```bash
    npm run dev
@@ -94,6 +100,17 @@ All secrets stay on the server. None are exposed to the browser.
 | `npm run db:reset`        | Delete everything in the local dev database and rebuild it (refuses to run against a non-local database) |
 | `npm run db:import`       | Import the 1,500 most-rated games from IGDB into `DATABASE_URL` (add `-- --limit=200` for fewer)         |
 | `npm run db:seed`         | Create or update the admin and editor accounts from `.env` in `DATABASE_URL`                             |
+| `npm run db:seed:demo`    | Add or refresh demo accounts, reviews, and lists (`-- --remove` deletes them)                            |
+
+## Demo content
+
+A fresh install has games but no reviews, which makes ratings, sorting, and profiles hard to evaluate. `npm run db:seed:demo` loads a small, clearly labeled demo community from `db/seeds/demo.json`. It never runs automatically.
+
+- **12 demo accounts**, each with a bio and the platforms they play on. Nobody can log in to them: their emails use the reserved `.invalid` domain, and the stored password value isn't a real hash, so no password matches it.
+- **About 105 reviews** of well-known games: 47 with written text and the rest rating-only. Every platform on a review is one the game was actually released on. Review dates are spread over the past few months.
+- **Playing and Want to Play entries** for each account. Reviewed games are already on Played, through the same database trigger that real reviews use.
+
+Running the command again replaces the demo content rather than adding duplicates. `npm run db:seed:demo -- --remove` deletes every demo account and everything it posted, and touches nothing else. The seed needs imported games (`npm run db:import`) and skips any game that isn't in the database.
 
 ## Accounts and sessions
 

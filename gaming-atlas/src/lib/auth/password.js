@@ -9,7 +9,11 @@ export function hashPassword(password) {
   return bcrypt.hash(password, BCRYPT_COST);
 }
 
+// Accounts that must never log in (the demo accounts) store a value that isn't a bcrypt
+// hash. Those fail through the same slow path as an unknown email, so timing doesn't
+// single them out either.
 export function verifyPassword(password, hash) {
+  if (typeof hash !== 'string' || !hash.startsWith('$2')) return verifyAgainstDummy(password);
   return bcrypt.compare(password, hash);
 }
 
