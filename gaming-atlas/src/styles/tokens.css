@@ -1,0 +1,105 @@
+/*
+ * Design tokens. Every color, font, size, and spacing value in the app comes from here.
+ *
+ * Themes: each color token is written as light-dark(<light value>, <dark value>).
+ * The browser picks one based on `color-scheme`, which follows the visitor's system
+ * preference unless the <html> element carries data-theme="light" or data-theme="dark".
+ *
+ * Accent hues are used as-is for fills, icons, and large text. Small text uses the
+ * "-text" variants, which are shifted darker (light theme) or lighter (dark theme) so
+ * every pair passes WCAG AA (4.5:1). tests/unit/contrast.test.js checks these pairs.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- Palette (raw values; prefer the semantic tokens below in components) ---- */
+  --ink: #0e1a1c;
+  --ink-raised: #16272a;
+  --parchment: #ebe0c8;
+  --parchment-raised: #f4ecda;
+  --parchment-muted: #b9ae96;
+  --vermilion: #e4572e;
+  --teal: #2f8f8b;
+  --brass: #c29b45;
+  --lilac: #8c8aa8;
+
+  /* ---- Surfaces and text ---- */
+  --color-bg: light-dark(#ebe0c8, #0e1a1c);
+  --color-surface: light-dark(#f4ecda, #16272a);
+  --color-text: light-dark(#0e1a1c, #ebe0c8);
+  --color-text-muted: light-dark(#4e5a55, #b9ae96);
+  --color-rule: light-dark(#c9bc9f, #2a3f42);
+  --color-contour: light-dark(#8a7a55, #b9ae96);
+
+  /* ---- Accents ---- */
+  --color-accent: #e4572e; /* vermilion fill: CTAs, active states */
+  --color-on-accent: #0e1a1c; /* text on a vermilion fill */
+  --color-accent-text: light-dark(#a8361a, #f06a40);
+  --color-link: light-dark(#1f6b68, #3aa39e);
+  --color-focus: light-dark(#a8361a, #f06a40);
+
+  /* ---- List status (always paired with an icon, never color alone) ---- */
+  --color-played: #c29b45;
+  --color-played-text: light-dark(#77591c, #c29b45);
+  --color-playing: #2f8f8b;
+  --color-playing-text: light-dark(#1f6b68, #3aa39e);
+  --color-want: #8c8aa8;
+  --color-want-text: light-dark(#5e5c7c, #8c8aa8);
+
+  /* ---- Typography ---- */
+  /* Type scale (ratio ~1.25, rem-based so it respects the visitor's font size) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: 3.815rem;
+
+  --leading-tight: 1.1;
+  --leading-body: 1.55;
+  --tracking-mono: 0.12em;
+
+  /* ---- Spacing scale ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 64px;
+  --space-8: 96px;
+
+  /* ---- Shape and layout ---- */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --measure: 66ch;
+  --page-max: 1200px;
+  --page-gutter: clamp(var(--space-4), 5vw, var(--space-7));
+
+  /* ---- Motion ---- */
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-quick: 150ms;
+  --duration-settle: 450ms;
+}
+
+/*
+ * Font tokens. next/font defines the --font-*-face variables on the app's wrapper element
+ * (see _app.js), so these tokens must be declared on that same element: a variable on
+ * :root can't see values that only exist further down the tree.
+ */
+.app-root {
+  --font-display: var(--font-fraunces-face), Georgia, 'Times New Roman', serif;
+  --font-body: var(--font-hanken-face), 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --font-mono: var(--font-plex-mono-face), Consolas, 'Courier New', monospace;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

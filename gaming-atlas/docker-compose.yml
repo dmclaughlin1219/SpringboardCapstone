@@ -1,0 +1,27 @@
+# Local PostgreSQL for development and tests.
+# `docker compose up -d` starts it; data persists in the named volume.
+services:
+  db:
+    image: postgres:16
+    container_name: gaming-atlas-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: atlas
+      POSTGRES_DB: gaming_atlas
+    # Host port 5433 (not the default 5432) so this never collides with a Postgres
+    # server that's already installed on the computer.
+    ports:
+      - '5433:5432'
+    volumes:
+      - gaming_atlas_pgdata:/var/lib/postgresql/data
+      # Scripts in this folder run once, the first time the volume is created.
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U atlas -d gaming_atlas']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  gaming_atlas_pgdata:

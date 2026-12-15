@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaming Atlas: Entity-Relationship Diagram</title>
+<style>
+  :root { color-scheme: light dark; --bg:#faf9f5; --fg:#141413; --muted:#5f5e5a; --line:#73726c; --row1:#ffffff; --row2:#f3f1ea; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141413; --fg:#faf9f5; --muted:#b4b2a9; --line:#9c9a92; --row1:#262624; --row2:#30302e; } }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  p  { margin:0 0 16px; color:var(--muted); font-size:14px; }
+  #erd { overflow-x:auto; }
+  #erd svg { max-width:none; height:auto; }
+  /* black table titles on the lilac header, as in the original diagram */
+  #erd svg .node .label.name, #erd svg .node .label.name * { color:#000 !important; fill:#000 !important; font-weight:600; }
+  #erd svg .row-rect-odd path  { fill: var(--row1) !important; stroke:none !important; }
+  #erd svg .row-rect-even path { fill: var(--row2) !important; stroke:none !important; }
+  #erd svg .node .label:not(.name) , #erd svg .node .label:not(.name) * { color: var(--fg) !important; fill: var(--fg) !important; }
+  #erd svg .relationshipLine { stroke: var(--line) !important; }
+  #erd svg .edgeLabel, #erd svg .edgeLabel * { color: var(--muted) !important; background: var(--bg) !important; }
+</style>
+</head>
+<body>
+<h1>Gaming Atlas: database ER diagram</h1>
+<p>PostgreSQL schema (see gaming_atlas_schema.sql). PK = primary key, FK = foreign key, UK = unique. Reviews reference game_platforms so a review's platform must be one the game was released on.</p>
+<div id="erd" role="img" aria-label="Entity-relationship diagram of the Gaming Atlas database: users, games, reviews, genres, platforms, editorial reviews, game list entries, and user platforms."></div>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  themeVariables: {
+    darkMode: dark,
+    fontSize: '13px',
+    primaryColor: '#CECBF6',
+    mainBkg: '#CECBF6',
+    primaryBorderColor: '#534AB7',
+    primaryTextColor: '#000000',
+    lineColor: dark ? '#9c9a92' : '#73726c',
+    textColor: dark ? '#faf9f5' : '#141413'
+  }
+});
+const src = `erDiagram
+  USERS ||--o{ REVIEWS : writes
+  GAMES ||--o{ REVIEWS : receives
+  GAME_PLATFORMS |o--o{ REVIEWS : "played on"
+  USERS ||--o{ GAME_LIST_ENTRIES : tracks
+  GAMES ||--o{ GAME_LIST_ENTRIES : "listed in"
+  GAMES ||--o| EDITORIAL_REVIEWS : has
+  USERS |o--o{ EDITORIAL_REVIEWS : authors
+  GAMES ||--o{ GAME_GENRES : has
+  GENRES ||--o{ GAME_GENRES : tags
+  GAMES ||--o{ GAME_PLATFORMS : "released on"
+  PLATFORMS ||--o{ GAME_PLATFORMS : includes
+  USERS ||--o{ USER_PLATFORMS : "plays on"
+  PLATFORMS ||--o{ USER_PLATFORMS : "chosen by"
+
+  USERS {
+    bigint id PK
+    varchar username UK
+    varchar email UK
+    text password_hash
+    user_role role
+    text bio
+    text avatar_url
+    timestamptz created_at
+  }
+  GAMES {
+    bigint id PK
+    bigint igdb_id UK
+    varchar title
+    varchar slug UK
+    text description
+    date release_date
+    varchar developer
+    varchar publisher
+    varchar cover_image_id
+    tsvector search_vector
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  GENRES {
+    int id PK
+    int igdb_id UK
+    varchar name UK
+    varchar slug UK
+  }
+  PLATFORMS {
+    int id PK
+    int igdb_id UK
+    varchar name UK
+    varchar slug UK
+    varchar family
+  }
+  GAME_GENRES {
+    bigint game_id PK, FK
+    int genre_id PK, FK
+  }
+  GAME_PLATFORMS {
+    bigint game_id PK, FK
+    int platform_id PK, FK
+  }
+  USER_PLATFORMS {
+    bigint user_id PK, FK
+    int platform_id PK, FK
+  }
+  EDITORIAL_REVIEWS {
+    bigint id PK
+    bigint game_id FK, UK
+    bigint author_id FK
+    numeric score
+    varchar headline
+    text body
+    timestamptz published_at
+  }
+  REVIEWS {
+    bigint id PK
+    bigint user_id FK
+    bigint game_id FK
+    int platform_id FK
+    smallint rating
+    text body
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  GAME_LIST_ENTRIES {
+    bigint user_id PK, FK
+    bigint game_id PK, FK
+    list_status status
+    timestamptz added_at
+    timestamptz updated_at
+  }
+`;
+const { svg } = await mermaid.render('erd-svg', src);
+document.getElementById('erd').innerHTML = svg;
+</script>
+</body>
+</html>
