@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import Footer from '@/components/Layout/Footer';
 import Header from '@/components/Layout/Header';
 import { mockFetch, renderWithProviders, sampleUser } from '../helpers/render.js';
 import { resetRouter, router } from '../helpers/router.js';
@@ -63,5 +64,25 @@ describe('Header', () => {
     expect(button).toHaveAttribute('aria-expanded', 'false');
     await userEvent.click(button);
     expect(button).toHaveAttribute('aria-expanded', 'true');
+  });
+});
+
+describe('Footer', () => {
+  it('credits IGDB in a new tab and says so', () => {
+    renderWithProviders(<Footer />, { user: null });
+    const igdb = screen.getByRole('link', { name: 'IGDB.com, opens in a new tab' });
+    expect(igdb).toHaveAttribute('target', '_blank');
+    expect(igdb).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('offers Create account to visitors and the library to members', () => {
+    const { unmount } = renderWithProviders(<Footer />, { user: null });
+    const footerNav = () => screen.getByRole('navigation', { name: 'Footer' });
+    expect(footerNav()).toHaveTextContent('Create account');
+    unmount();
+
+    renderWithProviders(<Footer />, { user: sampleUser });
+    expect(footerNav()).toHaveTextContent('Your library');
+    expect(footerNav()).not.toHaveTextContent('Create account');
   });
 });

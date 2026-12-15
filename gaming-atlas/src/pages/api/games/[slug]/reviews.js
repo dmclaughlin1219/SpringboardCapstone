@@ -44,4 +44,7 @@ async function postReview(req, res) {
   res.status(201).json({ review, libraryEntry: await getEntry(user.id, gameId) });
 }
 
+// apiHandler reads the JSON body itself, so a bad body gets the standard error response.
+export const config = { api: { bodyParser: false } };
+
 export default apiHandler({ GET: getReviews, POST: postReview });

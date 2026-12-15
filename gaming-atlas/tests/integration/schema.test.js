@@ -1,4 +1,7 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getPool, query } from '@/lib/db';
 import { runMigrations } from '../../scripts/lib/migrations.js';
 import { truncateAll } from '../helpers/db.js';
@@ -30,6 +33,35 @@ describe('migrations', () => {
 
     const appliedAgain = await runMigrations(getPool(), { log: () => {} });
     expect(appliedAgain).toEqual([]);
+  });
+
+  it('applies new files in order and rolls back a failing one completely', async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), 'atlas-migrations-'));
+    await writeFile(path.join(dir, '901_probe_good.sql'), 'CREATE TABLE probe_good (id int);');
+    await writeFile(
+      path.join(dir, '902_probe_broken.sql'),
+      'CREATE TABLE probe_broken (id int);\nSELECT no_such_column FROM probe_broken;',
+    );
+    const log = vi.fn();
+    try {
+      await expect(runMigrations(getPool(), { log, dir })).rejects.toThrow(
+        /Migration 902_probe_broken\.sql failed and was rolled back/,
+      );
+      expect(log).toHaveBeenCalledWith('  applied 901_probe_good.sql');
+
+      const tables = await query(
+        `SELECT tablename FROM pg_tables WHERE tablename IN ('probe_good', 'probe_broken')`,
+      );
+      expect(tables.rows.map((row) => row.tablename)).toEqual(['probe_good']);
+      const recorded = await query(
+        `SELECT filename FROM schema_migrations WHERE filename LIKE '90%' ORDER BY filename`,
+      );
+      expect(recorded.rows.map((row) => row.filename)).toEqual(['901_probe_good.sql']);
+    } finally {
+      await query('DROP TABLE IF EXISTS probe_good, probe_broken');
+      await query(`DELETE FROM schema_migrations WHERE filename LIKE '90%'`);
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });
 

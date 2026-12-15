@@ -11,4 +11,7 @@ async function register(req, res) {
   res.status(201).json({ user });
 }
 
+// apiHandler reads the JSON body itself, so a bad body gets the standard error response.
+export const config = { api: { bodyParser: false } };
+
 export default apiHandler({ POST: register });

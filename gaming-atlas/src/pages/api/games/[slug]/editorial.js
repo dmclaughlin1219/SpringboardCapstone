@@ -31,4 +31,7 @@ async function removeEditorial(req, res) {
   res.status(200).json({ deleted: true });
 }
 
+// apiHandler reads the JSON body itself, so a bad body gets the standard error response.
+export const config = { api: { bodyParser: false } };
+
 export default apiHandler({ PUT: putEditorial, DELETE: removeEditorial });

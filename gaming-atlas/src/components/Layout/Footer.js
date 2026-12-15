@@ -17,7 +17,7 @@ export default function Footer() {
           Game details and cover art come from{' '}
           <a href="https://www.igdb.com" rel="noopener noreferrer" target="_blank">
             IGDB.com
-            <span className="visually-hidden"> (opens in a new tab)</span>
+            <span className="visually-hidden">, opens in a new tab</span>
           </a>
           . Ratings and reviews are written by Gaming Atlas members.
         </p>

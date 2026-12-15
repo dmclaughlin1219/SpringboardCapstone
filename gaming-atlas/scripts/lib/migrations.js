@@ -12,8 +12,9 @@ const MIGRATION_LOCK_ID = 4242001;
 //
 // Each file runs inside its own transaction together with the row that records it in
 // schema_migrations. If any statement fails, the whole file rolls back and nothing is
-// recorded, so a half-applied migration can't happen.
-export async function runMigrations(pool, { log = console.log } = {}) {
+// recorded, so a half-applied migration can't happen. `dir` exists so tests can point the
+// runner at their own files.
+export async function runMigrations(pool, { log = console.log, dir = MIGRATIONS_DIR } = {}) {
   const client = await pool.connect();
   try {
     // An advisory lock is a named lock Postgres holds for this connection. If two runners
@@ -30,13 +31,13 @@ export async function runMigrations(pool, { log = console.log } = {}) {
     const { rows } = await client.query('SELECT filename FROM schema_migrations');
     const alreadyApplied = new Set(rows.map((row) => row.filename));
 
-    const files = (await readdir(MIGRATIONS_DIR)).filter((name) => name.endsWith('.sql')).sort();
+    const files = (await readdir(dir)).filter((name) => name.endsWith('.sql')).sort();
     const appliedNow = [];
 
     for (const file of files) {
       if (alreadyApplied.has(file)) continue;
 
-      const sql = await readFile(path.join(MIGRATIONS_DIR, file), 'utf8');
+      const sql = await readFile(path.join(dir, file), 'utf8');
       try {
         await client.query('BEGIN');
         // A query with no parameters may contain many statements, so the whole file runs here.

@@ -12,13 +12,17 @@ import { ToastProvider } from '@/context/ToastContext';
 export function renderWithProviders(ui, options = {}) {
   const { user } = options;
   const libraryEntries = 'libraryEntries' in options ? options.libraryEntries : [];
-  return render(
-    <AuthProvider initialUser={user}>
-      <ToastProvider>
-        <LibraryProvider initialEntries={libraryEntries}>{ui}</LibraryProvider>
-      </ToastProvider>
-    </AuthProvider>,
-  );
+  // A wrapper rather than plain nesting, so the rerender() it returns keeps the providers.
+  function Providers({ children }) {
+    return (
+      <AuthProvider initialUser={user}>
+        <ToastProvider>
+          <LibraryProvider initialEntries={libraryEntries}>{children}</LibraryProvider>
+        </ToastProvider>
+      </AuthProvider>
+    );
+  }
+  return render(ui, { wrapper: Providers });
 }
 
 // Replaces fetch with a function that answers each call from `responses` in order.

@@ -34,7 +34,11 @@ export default function ReviewExcerpt({ review, showAuthor = true, headingLevel 
           <p className={styles.noText}>Rated without a written review.</p>
         )}
         <p className={styles.byline}>
-          {showAuthor && <Link href={`/u/${user.username}`}>{user.username}</Link>}
+          {showAuthor && (
+            <>
+              <Link href={`/u/${user.username}`}>{user.username}</Link>{' '}
+            </>
+          )}
           <span className={styles.meta}>
             {review.platform ? `${review.platform.name} / ` : ''}
             <time dateTime={review.createdAt}>{formatDate(review.createdAt)}</time>

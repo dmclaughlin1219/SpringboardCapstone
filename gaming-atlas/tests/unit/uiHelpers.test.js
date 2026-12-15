@@ -8,6 +8,7 @@ import {
   platformFamilies,
   pluralize,
   releaseYear,
+  summarize,
 } from '@/lib/gameMeta';
 import { listLabel } from '@/lib/listStatus';
 import { toProps } from '@/lib/pageProps';
@@ -43,6 +44,17 @@ describe('game metadata helpers', () => {
     expect(formatAverage(null)).toBeNull();
     expect(pluralize(1, 'rating')).toBe('1 rating');
     expect(pluralize(1500, 'game')).toBe('1,500 games');
+  });
+
+  it('keeps a short description whole, tidying its spacing', () => {
+    expect(summarize('A rogue-like   dungeon\ncrawler.')).toBe('A rogue-like dungeon crawler.');
+  });
+
+  it('cuts a long description at the last whole word that fits', () => {
+    const text = 'Zagreus fights his way out of the underworld, one escape at a time.';
+    expect(summarize(text, 40)).toBe('Zagreus fights his way out of the');
+    expect(summarize(text, 45)).toBe('Zagreus fights his way out of the underworld');
+    expect(summarize('Supercalifragilistic', 5)).toBe('Super');
   });
 
   it('names the lists the way the site shows them', () => {

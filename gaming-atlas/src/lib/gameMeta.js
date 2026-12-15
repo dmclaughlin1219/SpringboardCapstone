@@ -25,6 +25,19 @@ export function formatAverage(value) {
   return value === null || value === undefined ? null : Number(value).toFixed(1);
 }
 
+// Text for a <meta name="description">: whole if it fits, otherwise cut at the last word
+// that fits, so a snippet never ends partway through a word.
+export function summarize(text, maxLength = 155) {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLength) return clean;
+  const cut = clean.slice(0, maxLength + 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > 0 ? cut.slice(0, lastSpace) : clean.slice(0, maxLength)).replace(
+    /[\s,;:.-]+$/,
+    '',
+  );
+}
+
 export function pluralize(count, singular, plural = `${singular}s`) {
   return `${count.toLocaleString('en-US')} ${count === 1 ? singular : plural}`;
 }

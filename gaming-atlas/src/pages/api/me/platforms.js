@@ -11,4 +11,7 @@ async function putPlatforms(req, res) {
   res.status(200).json({ platforms: await setUserPlatforms(user.id, platformIds) });
 }
 
+// apiHandler reads the JSON body itself, so a bad body gets the standard error response.
+export const config = { api: { bodyParser: false } };
+
 export default apiHandler({ PUT: putPlatforms });

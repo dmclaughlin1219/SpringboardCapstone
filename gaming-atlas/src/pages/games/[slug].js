@@ -12,7 +12,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { getUserFromReq } from '@/lib/auth/session';
 import { browseHref } from '@/lib/browseQuery';
 import { formatDate } from '@/lib/dates';
-import { formatAverage, pluralize, releaseYear } from '@/lib/gameMeta';
+import { formatAverage, pluralize, releaseYear, summarize } from '@/lib/gameMeta';
 import { toProps } from '@/lib/pageProps';
 import { getGameBySlug } from '@/lib/queries/games';
 import { EDITORIAL_TITLE, canWriteEditorial } from '@/lib/roles';
@@ -145,7 +145,7 @@ export default function GamePage({ game, reviews }) {
 
   const year = releaseYear(game.releaseDate);
   const description = game.description
-    ? game.description.slice(0, 155).replace(/\s+\S*$/, '')
+    ? summarize(game.description)
     : `${game.title} on Gaming Atlas: ratings, reviews, and where to play it.`;
 
   return (

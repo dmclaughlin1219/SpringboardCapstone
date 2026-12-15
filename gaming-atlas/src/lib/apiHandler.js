@@ -1,5 +1,6 @@
 import { ZodError } from 'zod';
 import { ApiError, sendError } from './errors';
+import { readJsonBody } from './jsonBody';
 
 // Postgres error codes we translate into client errors.
 // Full list: https://www.postgresql.org/docs/current/errcodes-appendix.html
@@ -63,6 +64,7 @@ export function apiHandler(methods) {
     }
 
     try {
+      await readJsonBody(req);
       await methodHandler(req, res);
     } catch (err) {
       handleError(res, err);

@@ -37,10 +37,12 @@ A rough draft of the pages, API routes, and expected responses for Gaming Atlas.
   | 404 | `NOT_FOUND` |
   | 405 | `METHOD_NOT_ALLOWED` (response includes an `Allow` header listing the supported methods) |
   | 409 | `CONFLICT` |
+  | 413 | `PAYLOAD_TOO_LARGE` (request body over 100 KB) |
   | 429 | `RATE_LIMITED` |
   | 500 | `INTERNAL_ERROR` (generic message; details are only logged on the server) |
   | 503 | `SERVICE_UNAVAILABLE` |
 
+* **Request bodies** are JSON objects sent with `Content-Type: application/json`. A body that is malformed, not an object, or sent as another type gets **400** `VALIDATION_ERROR` with the problem under `fields._`.
 * **Pagination:** list routes accept `?page=1&limit=24` (max 48) and return `{ "items": [...], "page": 1, "limit": 24, "total": 312 }`. Exception: `GET /api/library` (your own library) is returned in full; see that route.
 * **Repeated filter params:** values of the same param are combined with OR, different params with AND. `?platform=ps5&platform=switch&genre=rpg` means "RPGs available on PS5 or Switch".
 * Auth is a signed JWT in an httpOnly cookie. Data routes return **401** when not logged in; pages **redirect** to `/login?next=<path>`.
