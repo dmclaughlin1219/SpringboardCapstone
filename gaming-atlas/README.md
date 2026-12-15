@@ -2,7 +2,7 @@
 
 A place to chart the games you've played. Rate games from 1 to 5, write reviews, and keep three lists: **Played**, **Playing**, and **Want to Play**. Community reviews can be sorted so that reviews from people on your own platforms come first.
 
-> **Status:** under active development. The project foundation, database schema, IGDB game import, account API (register, log in, log out), games API (browse, search, filter, sort, game details), library, profile, and settings API, reviews API, and demo content are in place, along with the design system, site layout, log-in and sign-up pages, home page, browse and search page, game pages with ratings and reviews, library, public profiles, members directory, and settings. Features are being added in stages; this README grows with them.
+> **Status:** under active development. The project foundation, database schema, IGDB game import, account API (register, log in, log out), games API (browse, search, filter, sort, game details), library, profile, and settings API, reviews API, editorial reviews API, and demo content are in place, along with the design system, site layout, log-in and sign-up pages, home page, browse and search page, game pages with ratings, reviews, and the Wayfinder’s Log editorial review, library, public profiles, members directory, and settings. Features are being added in stages; this README grows with them.
 
 ## Tech stack
 
@@ -126,7 +126,7 @@ On every request the server reloads the user from the database, so a deleted acc
 
 A wrong password and an unknown email get the same "Incorrect email or password" answer, and take about the same time, so the login form can't be used to find out who has an account. After 10 failed attempts from one IP address within 15 minutes, login returns `429` until the oldest attempt is 15 minutes old.
 
-There are three roles. `user` is everyone who registers. `editor` can write the site's own editorial reviews. `admin` can do that and also delete any user review. `npm run db:seed` creates one admin and one editor from the `ADMIN_*` and `EDITOR_*` variables. Running it again updates those two accounts to match `.env`, so it is also how you change their passwords.
+There are three roles. `user` is everyone who registers. `editor` (shown on the site as **Wayfinder**) can write the site's own editorial review for each game, the Wayfinder’s Log. `admin` can do that, remove a log, and delete any user review. `npm run db:seed` creates one admin and one editor from the `ADMIN_*` and `EDITOR_*` variables. Running it again updates those two accounts to match `.env`, so it is also how you change their passwords.
 
 ## Database
 

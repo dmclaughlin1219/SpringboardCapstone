@@ -130,6 +130,20 @@
   color: var(--color-text-muted);
 }
 
+.editorialLink {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-rule);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+/* A section that in-page links jump to: leave a little room above its heading. */
+.anchored {
+  scroll-margin-top: var(--space-5);
+}
+
 /* ---- Below the plate: about + reviews, with your review alongside ---- */
 .body {
   display: grid;

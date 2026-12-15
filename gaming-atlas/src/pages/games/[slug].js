@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import CommunityReviews from '@/components/CommunityReviews/CommunityReviews';
+import EditorialReview from '@/components/EditorialReview/EditorialReview';
 import GameCover from '@/components/GameCover/GameCover';
 import ListStatusControl from '@/components/ListStatusControl/ListStatusControl';
 import RatingHistogram from '@/components/RatingHistogram/RatingHistogram';
@@ -14,6 +15,7 @@ import { formatDate } from '@/lib/dates';
 import { formatAverage, pluralize, releaseYear } from '@/lib/gameMeta';
 import { toProps } from '@/lib/pageProps';
 import { getGameBySlug } from '@/lib/queries/games';
+import { EDITORIAL_TITLE, canWriteEditorial } from '@/lib/roles';
 import { listGameReviews } from '@/lib/queries/reviews';
 import { slugSchema } from '@/lib/validators/common';
 import styles from '@/styles/pages/GameDetail.module.css';
@@ -121,6 +123,14 @@ function RatingPanel({ game }) {
       ) : (
         <p className={styles.unrated}>No ratings yet. Yours would be the first.</p>
       )}
+      {game.editorial && (
+        <p className={styles.editorialLink}>
+          <a href="#wayfinders-log">
+            Wayfinder score {game.editorial.score.toFixed(1)}{' '}
+            <span className="visually-hidden">out of 5</span>
+          </a>
+        </p>
+      )}
     </section>
   );
 }
@@ -174,6 +184,24 @@ export default function GamePage({ game, reviews }) {
 
         <div className={styles.body}>
           <div className={styles.main}>
+            {(game.editorial || canWriteEditorial(user)) && (
+              <section
+                id="wayfinders-log"
+                className={`${styles.section} ${styles.anchored}`}
+                aria-labelledby="editorial-title"
+              >
+                <h2 id="editorial-title" className={styles.sectionTitle}>
+                  {EDITORIAL_TITLE}
+                </h2>
+                <EditorialReview
+                  key={game.editorial?.updatedAt ?? 'none'}
+                  game={game}
+                  editorial={game.editorial}
+                  onSaved={refresh}
+                />
+              </section>
+            )}
+
             {game.description && (
               <section className={styles.section} aria-labelledby="about-title">
                 <h2 id="about-title" className={styles.sectionTitle}>

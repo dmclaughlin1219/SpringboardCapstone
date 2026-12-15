@@ -165,6 +165,8 @@ A rough draft of the pages, API routes, and expected responses for Gaming Atlas.
 
 ## Editorial Review Routes (site editors)
 
+*On the site, the `editor` role is shown as **Wayfinder** and the editorial review as the **Wayfinder’s Log**. The role and route names stay `editor` / `editorial`.*
+
 **API Endpoint = PUT => "/api/games/[slug]/editorial" => Result**
 
 * A successful response will respond with **201** (created) or **200** (updated) with the Gaming Atlas editorial score (1-5 in whole or half points, e.g. 4 or 4.5, not 4.3), headline, and body

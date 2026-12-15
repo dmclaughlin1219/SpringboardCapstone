@@ -16,6 +16,7 @@ import { formatMonthYear } from '@/lib/dates';
 import { formatAverage, pluralize } from '@/lib/gameMeta';
 import { LIST_STATUSES } from '@/lib/listStatus';
 import { toProps } from '@/lib/pageProps';
+import { ROLE_LABELS } from '@/lib/roles';
 import { listLibrary } from '@/lib/queries/library';
 import { listReviewsByUser } from '@/lib/queries/reviews';
 import { getPublicProfile } from '@/lib/queries/users';
@@ -53,8 +54,6 @@ export async function getServerSideProps({ req, params }) {
 }
 
 const LIST_ICONS = { played: FlagIcon, playing: NeedleIcon, want_to_play: PinIcon };
-const ROLE_LABELS = { editor: 'Editor', admin: 'Admin' };
-
 function Stats({ profile }) {
   const average = formatAverage(profile.avgRatingGiven);
   const counts = {

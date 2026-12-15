@@ -1,5 +1,5 @@
 import { SignJWT, jwtVerify } from 'jose';
-import { unauthorized } from '@/lib/errors';
+import { forbidden, unauthorized } from '@/lib/errors';
 import { findSessionUser } from '@/lib/queries/users';
 
 // How sessions work:
@@ -77,5 +77,12 @@ export async function getUserFromReq(req) {
 export async function requireUser(req) {
   const user = await getUserFromReq(req);
   if (!user) throw unauthorized();
+  return user;
+}
+
+// Like requireUser, and also throws a 403 unless the user has one of `roles`.
+export async function requireRole(req, roles, message) {
+  const user = await requireUser(req);
+  if (!roles.includes(user.role)) throw forbidden(message);
   return user;
 }

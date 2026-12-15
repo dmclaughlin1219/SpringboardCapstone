@@ -7,6 +7,7 @@ import { requirePageUser } from '@/lib/auth/pageAuth';
 import { formatMonthYear } from '@/lib/dates';
 import { pluralize } from '@/lib/gameMeta';
 import { toProps } from '@/lib/pageProps';
+import { ROLE_LABELS } from '@/lib/roles';
 import { listUsers } from '@/lib/queries/users';
 import { usersQuerySchema } from '@/lib/validators/users';
 import styles from '@/styles/pages/Users.module.css';
@@ -18,8 +19,6 @@ const SORTS = [
   { value: 'reviews', label: 'Most reviews' },
   { value: 'newest', label: 'Newest members' },
 ];
-
-const ROLE_LABELS = { editor: 'Editor', admin: 'Admin' };
 
 export async function getServerSideProps(context) {
   const { user, redirect } = await requirePageUser(context);
