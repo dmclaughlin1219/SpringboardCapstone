@@ -1,0 +1,129 @@
+.control {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Unpressed: a quiet outline. Pressed: the list's own color on the border and icon, a
+   raised fill, and a thicker bottom edge, so "on" never depends on color alone. */
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-settle) var(--ease-settle),
+    background-color var(--duration-settle) var(--ease-settle),
+    color var(--duration-settle) var(--ease-settle);
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--color-text-muted);
+}
+
+.option:disabled {
+  cursor: progress;
+}
+
+.icon {
+  flex: none;
+  color: var(--color-text-muted);
+  transition: color var(--duration-settle) var(--ease-settle);
+}
+
+.option[aria-pressed='true'] {
+  border-bottom-width: 3px;
+  padding-bottom: calc(var(--space-2) - 2px);
+  background: var(--color-surface);
+}
+
+.played[aria-pressed='true'] {
+  border-color: var(--color-played);
+  color: var(--color-played-text);
+}
+
+.playing[aria-pressed='true'] {
+  border-color: var(--color-playing);
+  color: var(--color-playing-text);
+}
+
+.want_to_play[aria-pressed='true'] {
+  border-color: var(--color-want);
+  color: var(--color-want-text);
+}
+
+.played[aria-pressed='true'] .icon {
+  color: var(--color-played);
+}
+
+.playing[aria-pressed='true'] .icon {
+  color: var(--color-playing);
+}
+
+.want_to_play[aria-pressed='true'] .icon {
+  color: var(--color-want);
+}
+
+.remove {
+  min-height: 36px;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: transparent;
+  color: var(--color-link);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.remove:hover:not(:disabled) {
+  text-decoration-thickness: 2px;
+}
+
+.remove:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/* Compact: for rows. Smaller targets still meet the 24px minimum with room to spare. */
+.compact {
+  gap: var(--space-1);
+}
+
+.compact .options {
+  gap: var(--space-1);
+}
+
+.compact .option {
+  min-height: 32px;
+  gap: 6px;
+  padding: 2px var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.compact .option[aria-pressed='true'] {
+  padding-bottom: 0;
+}
+
+.compact .remove {
+  min-height: 28px;
+}
+
+.loggedOut {
+  max-width: 36ch;
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,141 @@
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--page-gutter) 0;
+}
+
+.header {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.title {
+  font-size: clamp(var(--text-2xl), 5vw, var(--text-3xl));
+  font-variation-settings:
+    'opsz' 72,
+    'SOFT' 50;
+  letter-spacing: -0.015em;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.caption a {
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+.sections {
+  display: grid;
+}
+
+/* Each section: what it is on the left, the form on the right (stacked on phones). */
+.section {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.sectionHead {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.sectionTitle {
+  font-size: var(--text-xl);
+  font-variation-settings: 'opsz' 36;
+}
+
+.sectionHint {
+  max-width: 40ch;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 40rem;
+}
+
+.formError {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-accent-text);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  color: var(--color-accent-text);
+}
+
+.counter {
+  margin-top: calc(var(--space-3) * -1);
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.over {
+  font-weight: 500;
+  color: var(--color-accent-text);
+}
+
+.avatarRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.avatarField {
+  min-width: 0;
+}
+
+.submit {
+  justify-self: start;
+}
+
+/* Two columns of platform families on wider screens. */
+.checklist > div {
+  display: grid;
+  gap: var(--space-4) var(--space-6);
+}
+
+.saveRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.selection {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 640px) {
+  .checklist > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .section {
+    grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
+    column-gap: var(--space-7);
+  }
+}

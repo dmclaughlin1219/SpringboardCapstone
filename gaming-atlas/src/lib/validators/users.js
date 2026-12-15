@@ -13,32 +13,42 @@ export const usersQuerySchema = z.object({
 
 export const pageQuerySchema = z.object({ page: pageSchema, limit: limitSchema });
 
-const MAX_BIO_LENGTH = 500;
+export const MAX_BIO_LENGTH = 500;
+
+const bioSchema = z
+  .string({ error: 'Bio must be text or null.' })
+  .trim()
+  .max(MAX_BIO_LENGTH, `Bio must be at most ${MAX_BIO_LENGTH} characters.`)
+  .transform((bio) => bio || null);
+
+const avatarUrlSchema = z
+  .url({
+    protocol: /^https$/,
+    hostname: z.regexes.domain,
+    error: 'Avatar must be an https:// image URL.',
+  })
+  .max(500, 'Avatar URL must be at most 500 characters.');
 
 // PATCH semantics: only the fields that are sent change. A blank bio is stored as no bio.
 export const updateProfileSchema = z
   .object({
-    bio: z
-      .string({ error: 'Bio must be text or null.' })
-      .trim()
-      .max(MAX_BIO_LENGTH, `Bio must be at most ${MAX_BIO_LENGTH} characters.`)
-      .transform((bio) => bio || null)
-      .nullable()
-      .optional(),
-    avatarUrl: z
-      .url({
-        protocol: /^https$/,
-        hostname: z.regexes.domain,
-        error: 'Avatar must be an https:// image URL.',
-      })
-      .max(500, 'Avatar URL must be at most 500 characters.')
-      .nullable()
-      .optional(),
+    bio: bioSchema.nullable().optional(),
+    avatarUrl: avatarUrlSchema.nullable().optional(),
   })
   .refine((body) => body.bio !== undefined || body.avatarUrl !== undefined, {
     message: 'Send bio and/or avatarUrl.',
     path: ['_'],
   });
+
+// The Settings form sends both fields as text; an empty avatar box means "no avatar".
+export const profileFormSchema = z.object({
+  bio: bioSchema,
+  avatarUrl: z
+    .string()
+    .trim()
+    .transform((url) => url || null)
+    .pipe(avatarUrlSchema.nullable()),
+});
 
 export const setPlatformsSchema = z.object({
   platformIds: z

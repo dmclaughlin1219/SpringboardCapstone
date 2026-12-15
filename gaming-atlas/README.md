@@ -2,7 +2,7 @@
 
 A place to chart the games you've played. Rate games from 1 to 5, write reviews, and keep three lists: **Played**, **Playing**, and **Want to Play**. Community reviews can be sorted so that reviews from people on your own platforms come first.
 
-> **Status:** under active development. The project foundation, database schema, IGDB game import, account API (register, log in, log out), games API (browse, search, filter, sort, game details), library, profile, and settings API, reviews API, and demo content are in place, along with the design system, site layout, log-in and sign-up pages, and home page. Features are being added in stages; this README grows with them.
+> **Status:** under active development. The project foundation, database schema, IGDB game import, account API (register, log in, log out), games API (browse, search, filter, sort, game details), library, profile, and settings API, reviews API, and demo content are in place, along with the design system, site layout, log-in and sign-up pages, home page, browse and search page, game pages with ratings and reviews, library, public profiles, members directory, and settings. Features are being added in stages; this README grows with them.
 
 ## Tech stack
 

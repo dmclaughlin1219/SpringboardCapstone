@@ -1,15 +1,22 @@
 import { render } from '@testing-library/react';
 import { vi } from 'vitest';
 import { AuthProvider } from '@/context/AuthContext';
+import { LibraryProvider } from '@/context/LibraryContext';
 import { ToastProvider } from '@/context/ToastContext';
 
 // Renders inside the same providers _app.js uses. `user` seeds the auth context the way a
 // server-rendered page would (null = logged out); leave it undefined to make the provider
-// ask /api/auth/me instead.
-export function renderWithProviders(ui, { user } = {}) {
+// ask /api/auth/me instead. `libraryEntries` seeds the library the way the Library page
+// does; it defaults to an empty library so tests don't make an unplanned /api/library
+// request. Pass `libraryEntries: undefined` explicitly to test that request.
+export function renderWithProviders(ui, options = {}) {
+  const { user } = options;
+  const libraryEntries = 'libraryEntries' in options ? options.libraryEntries : [];
   return render(
     <AuthProvider initialUser={user}>
-      <ToastProvider>{ui}</ToastProvider>
+      <ToastProvider>
+        <LibraryProvider initialEntries={libraryEntries}>{ui}</LibraryProvider>
+      </ToastProvider>
     </AuthProvider>,
   );
 }

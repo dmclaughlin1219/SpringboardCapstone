@@ -9,7 +9,15 @@ import { checkField, zodFieldErrors } from '@/lib/formErrors';
 //   - Submitting checks everything and moves focus to the first field with a problem.
 //   - Errors from the API land in the same places: field messages next to their inputs,
 //     anything else (wrong password, rate limit, network) in formError.
-export function useValidatedForm({ initialValues, schema, fieldSchemas, onSubmit }) {
+//   - stayOnPage: the form remains after a successful submit (Settings), so the button
+//     comes back instead of staying busy while the page navigates away.
+export function useValidatedForm({
+  initialValues,
+  schema,
+  fieldSchemas,
+  onSubmit,
+  stayOnPage = false,
+}) {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
@@ -54,6 +62,7 @@ export function useValidatedForm({ initialValues, schema, fieldSchemas, onSubmit
     setSubmitting(true);
     try {
       await onSubmit(result.data);
+      if (stayOnPage) setSubmitting(false);
     } catch (err) {
       if (err instanceof ApiRequestError && err.fields) {
         setErrors(err.fields);
@@ -65,7 +74,7 @@ export function useValidatedForm({ initialValues, schema, fieldSchemas, onSubmit
       }
       setSubmitting(false);
     }
-    // On success the page navigates away, so the button stays in its busy state.
+    // Otherwise the page navigates away on success, so the button stays busy.
   }
 
   const fieldProps = (name) => ({

@@ -7,7 +7,18 @@ const SHORT_DATE = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
 });
 
-// "2026-12-03T18:04:00.000Z" -> "Dec 3, 2026"
+const MONTH_YEAR = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+// "2026-12-03T18:04:00.000Z" (or a plain "2026-12-03") -> "Dec 3, 2026"
 export function formatDate(isoString) {
   return isoString ? SHORT_DATE.format(new Date(isoString)) : null;
+}
+
+// "2026-12-03T18:04:00.000Z" -> "Dec 2026"
+export function formatMonthYear(isoString) {
+  return isoString ? MONTH_YEAR.format(new Date(isoString)) : null;
 }

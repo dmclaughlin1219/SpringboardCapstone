@@ -1,6 +1,7 @@
 import { Fraunces, Hanken_Grotesk, IBM_Plex_Mono } from 'next/font/google';
 import Layout from '@/components/Layout/Layout';
 import { AuthProvider } from '@/context/AuthContext';
+import { LibraryProvider } from '@/context/LibraryContext';
 import { ToastProvider } from '@/context/ToastContext';
 import '@/styles/globals.css';
 
@@ -25,15 +26,19 @@ const plexMono = IBM_Plex_Mono({
 });
 
 // Pages that use getServerSideProps return the signed-in user as `sessionUser` (null when
-// logged out), which seeds the auth context so the header is right on first paint.
+// logged out), which seeds the auth context so the header is right on first paint. The
+// Library page also returns `libraryEntries`, so the library context doesn't load the
+// same data again.
 export default function App({ Component, pageProps }) {
   return (
     <div className={`app-root ${fraunces.variable} ${hankenGrotesk.variable} ${plexMono.variable}`}>
       <AuthProvider initialUser={pageProps.sessionUser}>
         <ToastProvider>
-          <Layout>
-            <Component {...pageProps} />
-          </Layout>
+          <LibraryProvider initialEntries={pageProps.libraryEntries}>
+            <Layout>
+              <Component {...pageProps} />
+            </Layout>
+          </LibraryProvider>
         </ToastProvider>
       </AuthProvider>
     </div>

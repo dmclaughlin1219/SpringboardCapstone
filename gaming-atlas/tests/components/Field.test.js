@@ -30,12 +30,15 @@ describe('Field', () => {
 describe('EmptyState', () => {
   it('shows the title, explanation, and action', () => {
     render(
-      <EmptyState title="Nothing charted here yet." action={<a href="/games">Browse games</a>}>
+      <EmptyState
+        title="Nothing charted here yet."
+        action={<button type="button">Browse games</button>}
+      >
         <p>Add a game and it&rsquo;ll show up on your map.</p>
       </EmptyState>,
     );
     expect(screen.getByRole('heading', { name: 'Nothing charted here yet.' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Browse games' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Browse games' })).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 

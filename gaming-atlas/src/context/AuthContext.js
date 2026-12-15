@@ -64,9 +64,21 @@ export function AuthProvider({ initialUser, children }) {
     }
   }, []);
 
+  // After the user changes their own details (Settings), so the rest of the page agrees.
+  const updateUser = useCallback((changes) => {
+    setUser((current) => (current ? { ...current, ...changes } : current));
+  }, []);
+
   const value = useMemo(
-    () => ({ user: user ?? null, loading: user === undefined, login, register, logout }),
-    [user, login, register, logout],
+    () => ({
+      user: user ?? null,
+      loading: user === undefined,
+      login,
+      register,
+      logout,
+      updateUser,
+    }),
+    [user, login, register, logout, updateUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

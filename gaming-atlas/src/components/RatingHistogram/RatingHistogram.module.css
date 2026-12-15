@@ -1,0 +1,41 @@
+.histogram {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr 3ch;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.step,
+.count {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.count {
+  text-align: right;
+}
+
+/* A ruled track with a brass bar, like a scale bar in a map's legend. */
+.track {
+  position: relative;
+  height: 10px;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 1px;
+  background: var(--color-rating);
+  border-right: 1px solid var(--color-rating-edge);
+  transition: width var(--duration-settle) var(--ease-settle);
+}

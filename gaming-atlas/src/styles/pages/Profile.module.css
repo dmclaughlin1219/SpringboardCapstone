@@ -1,0 +1,237 @@
+/* ---- Header: who they are, on a patch of their own terrain ---- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.contours {
+  z-index: -1;
+  mask-image: linear-gradient(to bottom, black 10%, transparent 90%);
+}
+
+.heroInner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--page-gutter);
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.avatar {
+  border-width: 2px;
+}
+
+.nameBlock {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.name {
+  font-size: clamp(var(--text-2xl), 6vw, var(--text-4xl));
+  font-variation-settings:
+    'opsz' 144,
+    'SOFT' 60;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.since {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.bio {
+  max-width: 60ch;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 14;
+  font-size: var(--text-lg);
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.noBio {
+  color: var(--color-text-muted);
+}
+
+/* Stats as a legend strip: mono labels over big numbers, ruled apart. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  margin: var(--space-3) 0 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+.stat {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.stat dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.stat dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 72;
+  line-height: 1.1;
+}
+
+.played .statIcon {
+  color: var(--color-played);
+}
+
+.playing .statIcon {
+  color: var(--color-playing);
+}
+
+.want_to_play .statIcon {
+  color: var(--color-want);
+}
+
+.averageGiven {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.none {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+/* ---- Shelves and reviews ---- */
+.sections {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--page-gutter) 0;
+  display: grid;
+  gap: var(--space-7);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-rule);
+  font-size: clamp(var(--text-xl), 3vw, var(--text-2xl));
+  font-variation-settings:
+    'opsz' 72,
+    'SOFT' 50;
+}
+
+.sectionIcon {
+  flex: none;
+}
+
+.played .sectionIcon {
+  color: var(--color-played);
+}
+
+.playing .sectionIcon {
+  color: var(--color-playing);
+}
+
+.want_to_play .sectionIcon {
+  color: var(--color-want);
+}
+
+.sectionCount {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.reviewList {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.reviewList > * {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-rule);
+}
+
+.reviewList > *:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.error {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent-text);
+}
+
+.more {
+  justify-self: start;
+}
+
+@media (min-width: 720px) {
+  .stats {
+    grid-template-columns: repeat(5, minmax(0, auto));
+    justify-content: start;
+    column-gap: var(--space-6);
+    border-top: 0;
+  }
+
+  .stat {
+    padding-right: 0;
+    border-bottom: 0;
+  }
+
+  .heroInner {
+    padding-block: var(--space-7) var(--space-6);
+  }
+}
+
+@media (min-width: 1100px) {
+  .reviewList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-7);
+  }
+
+  .reviewList > *:nth-child(2) {
+    padding-top: 0;
+    border-top: 0;
+  }
+}

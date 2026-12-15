@@ -48,6 +48,11 @@
   overflow: hidden;
 }
 
+.noText {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
 .byline {
   display: flex;
   flex-wrap: wrap;
