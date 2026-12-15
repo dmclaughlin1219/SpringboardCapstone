@@ -275,3 +275,9 @@
     column-gap: var(--space-7);
   }
 }
+
+@media (min-width: 1400px) {
+  .reviews {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

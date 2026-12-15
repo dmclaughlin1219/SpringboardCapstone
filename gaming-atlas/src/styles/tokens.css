@@ -88,7 +88,7 @@
   --radius-sm: 2px;
   --radius-md: 4px;
   --measure: 66ch;
-  --page-max: 1200px;
+  --page-max: 1760px;
   --page-gutter: clamp(var(--space-4), 5vw, var(--space-7));
 
   /* ---- Motion ---- */

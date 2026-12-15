@@ -134,12 +134,20 @@ function TopRated({ games, gameCount }) {
         <ol className={styles.ranking}>
           <li className={`${styles.rankItem} ${styles.leader}`} style={{ '--i': 0 }}>
             <span className={styles.rank}>No. 1</span>
-            <GameCard game={leader} sizes="(min-width: 960px) 300px, 55vw" eager feature />
+            <GameCard
+              game={leader}
+              sizes="(min-width: 1760px) 460px, (min-width: 960px) 26vw, 55vw"
+              eager
+              feature
+            />
           </li>
           {rest.map((game, index) => (
             <li key={game.id} className={styles.rankItem} style={{ '--i': index + 1 }}>
               <span className={styles.rank}>No. {index + 2}</span>
-              <GameCard game={game} />
+              <GameCard
+                game={game}
+                sizes="(min-width: 1760px) 270px, (min-width: 960px) 16vw, (min-width: 640px) 22vw, 44vw"
+              />
             </li>
           ))}
         </ol>

@@ -73,6 +73,9 @@
   }
 
   .sheet {
+    justify-self: end;
+    width: 100%;
+    max-width: 34rem;
     padding: var(--space-6);
   }
 }
