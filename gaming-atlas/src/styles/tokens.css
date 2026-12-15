@@ -49,6 +49,16 @@
   --color-want: #8c8aa8;
   --color-want-text: light-dark(#5e5c7c, #8c8aa8);
 
+  /* ---- Compass-star ratings ---- */
+  /* Brass alone is faint on parchment, so filled roses get a darker edge in the light
+     theme; the edge and the empty outline both meet the 3:1 rule for UI graphics. */
+  --color-rating: #c29b45;
+  --color-rating-edge: light-dark(#77591c, #c29b45);
+  --color-rating-empty: light-dark(#7a6f58, #6f8382);
+
+  /* ---- Loading placeholders ---- */
+  --color-skeleton: light-dark(#ddd0b3, #1d3236);
+
   /* ---- Typography ---- */
   /* Type scale (ratio ~1.25, rem-based so it respects the visitor's font size) */
   --text-xs: 0.75rem;

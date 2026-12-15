@@ -48,6 +48,10 @@ const pairs = [
   ['--color-want-text', '--color-surface', 4.5],
   ['--color-focus', '--color-bg', 3],
   ['--color-focus', '--color-surface', 3],
+  ['--color-rating-edge', '--color-bg', 3],
+  ['--color-rating-edge', '--color-surface', 3],
+  ['--color-rating-empty', '--color-bg', 3],
+  ['--color-rating-empty', '--color-surface', 3],
 ];
 
 describe('color tokens meet WCAG AA', () => {

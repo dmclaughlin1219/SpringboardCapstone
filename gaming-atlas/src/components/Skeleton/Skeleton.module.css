@@ -1,0 +1,23 @@
+.skeleton {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: var(--color-skeleton);
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+.text {
+  height: 1em;
+  margin-block: 0.25em;
+}
+
+.cover {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+}
+
+/* A slow fade rather than a sweeping shimmer; reduced-motion visitors get a still block. */
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+  }
+}

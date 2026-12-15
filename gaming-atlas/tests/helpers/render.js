@@ -1,0 +1,42 @@
+import { render } from '@testing-library/react';
+import { vi } from 'vitest';
+import { AuthProvider } from '@/context/AuthContext';
+import { ToastProvider } from '@/context/ToastContext';
+
+// Renders inside the same providers _app.js uses. `user` seeds the auth context the way a
+// server-rendered page would (null = logged out); leave it undefined to make the provider
+// ask /api/auth/me instead.
+export function renderWithProviders(ui, { user } = {}) {
+  return render(
+    <AuthProvider initialUser={user}>
+      <ToastProvider>{ui}</ToastProvider>
+    </AuthProvider>,
+  );
+}
+
+// Replaces fetch with a function that answers each call from `responses` in order.
+// Each response is { status, body }. Returns the mock so tests can inspect its calls.
+export function mockFetch(...responses) {
+  const queue = [...responses];
+  const fn = vi.fn(async () => {
+    const next = queue.shift() ?? { status: 500, body: null };
+    return {
+      ok: next.status >= 200 && next.status < 300,
+      status: next.status,
+      json: async () => {
+        if (next.body === null) throw new SyntaxError('Unexpected end of JSON input');
+        return next.body;
+      },
+    };
+  });
+  vi.stubGlobal('fetch', fn);
+  return fn;
+}
+
+export const sampleUser = {
+  id: 7,
+  username: 'mapmaker',
+  role: 'user',
+  avatarUrl: null,
+  platforms: [],
+};

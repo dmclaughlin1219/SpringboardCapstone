@@ -1,0 +1,114 @@
+/* ---- One rose: an outline underneath, a solid copy on top clipped to the fill share ---- */
+.rose {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+
+.empty {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-rating-empty);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.fillClip {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+}
+
+/* The dark edge keeps a brass rose distinct against parchment, where brass alone is faint. */
+.filled {
+  max-width: none;
+  fill: var(--color-rating);
+  stroke: var(--color-rating-edge);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+/* ---- Read-only display ---- */
+.display {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+
+/* ---- Input ---- */
+.input {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.roses {
+  display: inline-flex;
+}
+
+.option {
+  display: inline-flex;
+}
+
+.optionLabel {
+  display: inline-flex;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.input:disabled .optionLabel {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* The radio itself is hidden, so its keyboard focus is drawn on the rose it labels. */
+.radio:focus-visible + .optionLabel {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 0;
+}
+
+.caption {
+  margin-top: var(--space-1);
+  min-height: 1.5em;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.error {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent-text);
+}
+
+/* A compass needle swinging past north and settling: overshoot, then rest. */
+.settle {
+  display: inline-flex;
+  animation: needle-settle var(--duration-settle) var(--ease-settle) both;
+  animation-delay: var(--settle-delay);
+}
+
+@keyframes needle-settle {
+  0% {
+    transform: rotate(-50deg) scale(0.8);
+  }
+  60% {
+    transform: rotate(12deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(0) scale(1);
+  }
+}

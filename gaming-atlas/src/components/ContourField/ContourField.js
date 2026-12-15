@@ -1,7 +1,9 @@
 import { useMemo } from 'react';
 import styles from './ContourField.module.css';
 
-const WIDTH = 800;
+// The drawing's default canvas. The SVG covers its box and crops the overflow, so a box
+// much wider than 4:3 should pass a matching width, or most hills get cropped away.
+const DEFAULT_WIDTH = 800;
 const HEIGHT = 600;
 const POINTS_PER_RING = 96;
 
@@ -21,9 +23,9 @@ const MAX_PLACEMENT_TRIES = 40;
 
 // One "hill": a center point, a lumpy outline shape, and a count of rings.
 // Centers may sit slightly outside the frame so hills look cropped, like a map sheet.
-function createPeak(random) {
+function createPeak(random, width) {
   const peak = {
-    x: WIDTH * (-0.05 + random() * 1.1),
+    x: width * (-0.05 + random() * 1.1),
     y: HEIGHT * (-0.05 + random() * 1.1),
     rings: 7 + Math.floor(random() * 7),
     spacing: 13 + random() * 7,
@@ -48,11 +50,11 @@ function createPeak(random) {
 
 // Real contour lines never cross, so a new hill is only kept if its outermost ring stays
 // clear of every hill already placed. After enough failed tries the hill is skipped.
-export function placePeaks(random, count) {
+export function placePeaks(random, count, width = DEFAULT_WIDTH) {
   const placed = [];
   for (let p = 0; p < count; p += 1) {
     for (let attempt = 0; attempt < MAX_PLACEMENT_TRIES; attempt += 1) {
-      const candidate = createPeak(random);
+      const candidate = createPeak(random, width);
       const overlaps = placed.some(
         (other) =>
           Math.hypot(candidate.x - other.x, candidate.y - other.y) < candidate.reach + other.reach,
@@ -89,11 +91,11 @@ function ringPath(peak, index) {
   return `${commands.join(' ')} Z`;
 }
 
-export function buildContours(seed, peakCount) {
+export function buildContours(seed, peakCount, width = DEFAULT_WIDTH) {
   const random = createRandom(seed);
   const rings = [];
 
-  placePeaks(random, peakCount).forEach((peak, p) => {
+  placePeaks(random, peakCount, width).forEach((peak, p) => {
     for (let i = 0; i < peak.rings; i += 1) {
       // Every fifth line is an "index contour", drawn heavier as on survey maps.
       rings.push({ key: `${p}-${i}`, d: ringPath(peak, i), isIndex: (i + 1) % 5 === 0 });
@@ -106,13 +108,18 @@ export function buildContours(seed, peakCount) {
 // Decorative topographic texture. Place it inside a positioned parent; it fills the
 // parent and sits behind the content. Hidden from screen readers because it carries
 // no information.
-export default function ContourField({ seed = 1, peaks = 3, className = '' }) {
-  const rings = useMemo(() => buildContours(seed, peaks), [seed, peaks]);
+export default function ContourField({
+  seed = 1,
+  peaks = 3,
+  width = DEFAULT_WIDTH,
+  className = '',
+}) {
+  const rings = useMemo(() => buildContours(seed, peaks, width), [seed, peaks, width]);
 
   return (
     <div className={`${styles.field} ${className}`} aria-hidden="true">
       <svg
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        viewBox={`0 0 ${width} ${HEIGHT}`}
         preserveAspectRatio="xMidYMid slice"
         focusable="false"
       >

@@ -1,4 +1,7 @@
 import { Fraunces, Hanken_Grotesk, IBM_Plex_Mono } from 'next/font/google';
+import Layout from '@/components/Layout/Layout';
+import { AuthProvider } from '@/context/AuthContext';
+import { ToastProvider } from '@/context/ToastContext';
 import '@/styles/globals.css';
 
 // next/font downloads these at build time and serves them from our own domain, so there's
@@ -21,10 +24,18 @@ const plexMono = IBM_Plex_Mono({
   variable: '--font-plex-mono-face',
 });
 
+// Pages that use getServerSideProps return the signed-in user as `sessionUser` (null when
+// logged out), which seeds the auth context so the header is right on first paint.
 export default function App({ Component, pageProps }) {
   return (
     <div className={`app-root ${fraunces.variable} ${hankenGrotesk.variable} ${plexMono.variable}`}>
-      <Component {...pageProps} />
+      <AuthProvider initialUser={pageProps.sessionUser}>
+        <ToastProvider>
+          <Layout>
+            <Component {...pageProps} />
+          </Layout>
+        </ToastProvider>
+      </AuthProvider>
     </div>
   );
 }

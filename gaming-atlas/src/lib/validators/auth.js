@@ -2,8 +2,9 @@ import { z } from 'zod';
 
 // bcrypt only looks at the first 72 bytes of a password. Rejecting longer ones is better
 // than silently ignoring the end of what someone typed. Bytes, not characters: an emoji
-// is 4 bytes.
+// is 4 bytes. TextEncoder (not Node's Buffer) so the same rules run in the browser forms.
 const MAX_PASSWORD_BYTES = 72;
+const utf8 = new TextEncoder();
 
 const required = (label) => ({ error: `${label} is required.` });
 
@@ -23,7 +24,7 @@ export const newPasswordSchema = z
   .string(required('Password'))
   .min(8, 'Password must be at least 8 characters.')
   .refine(
-    (password) => Buffer.byteLength(password, 'utf8') <= MAX_PASSWORD_BYTES,
+    (password) => utf8.encode(password).length <= MAX_PASSWORD_BYTES,
     'Password is too long (72 bytes at most).',
   );
 

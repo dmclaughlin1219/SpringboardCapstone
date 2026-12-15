@@ -1,0 +1,26 @@
+/* Form internals shared by the login and register pages. */
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.formError {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-accent-text);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-weight: 600;
+  color: var(--color-accent-text);
+}
+
+.submit {
+  justify-self: start;
+}
+
+.switch {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-text-muted);
+}

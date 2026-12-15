@@ -158,6 +158,31 @@ export async function userHasPlatforms(userId) {
   return rowCount > 0;
 }
 
+// The newest written reviews across the site, for the home page. Rating-only reviews are
+// left out because there's nothing to quote.
+export async function listRecentReviews({ limit = 6 } = {}) {
+  const { rows } = await query(
+    `SELECT ${REVIEW_COLUMNS}, g.slug AS game_slug, g.title AS game_title,
+            g.cover_image_id AS game_cover_image_id
+     ${REVIEW_FROM}
+     JOIN games g ON g.id = r.game_id
+     WHERE r.body IS NOT NULL
+     ORDER BY r.created_at DESC, r.id DESC
+     LIMIT $1`,
+    [limit],
+  );
+  return rows.map((row) => ({
+    ...toReview(row),
+    game: {
+      id: row.game_id,
+      slug: row.game_slug,
+      title: row.game_title,
+      coverImageId: row.game_cover_image_id,
+      coverUrl: igdbImageUrl(row.game_cover_image_id),
+    },
+  }));
+}
+
 // A user's reviews for their profile page, newest first, each with the game it's about
 // and the platform it was played on (LEFT JOIN: the platform is optional).
 export async function listReviewsByUser(userId, { page = 1, limit = 24 }) {

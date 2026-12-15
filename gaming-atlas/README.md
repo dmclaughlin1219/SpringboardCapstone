@@ -2,7 +2,7 @@
 
 A place to chart the games you've played. Rate games from 1 to 5, write reviews, and keep three lists: **Played**, **Playing**, and **Want to Play**. Community reviews can be sorted so that reviews from people on your own platforms come first.
 
-> **Status:** under active development. The project foundation, database schema, IGDB game import, account API (register, log in, log out), games API (browse, search, filter, sort, game details), library, profile, and settings API, reviews API, and demo content are in place. Features are being added in stages; this README grows with them.
+> **Status:** under active development. The project foundation, database schema, IGDB game import, account API (register, log in, log out), games API (browse, search, filter, sort, game details), library, profile, and settings API, reviews API, and demo content are in place, along with the design system, site layout, log-in and sign-up pages, and home page. Features are being added in stages; this README grows with them.
 
 ## Tech stack
 
@@ -145,7 +145,8 @@ DATABASE_URL="postgres://..." npm run db:migrate
 Tests live in `tests/`:
 
 - `tests/unit` covers individual functions, such as the API error handler and the color-contrast check that keeps every text color at WCAG AA.
-- `tests/integration` runs against `gaming_atlas_test`. Each test run rebuilds that database from the migrations, and every test starts with empty tables. These tests cover the database rules (one review per user per game, a review's platform must be one the game shipped on, auto-adding a reviewed game to Played, the stats view) and the IGDB import's database writes, and they call API route handlers directly. Tests never call IGDB: the IGDB client is tested against a fake server. The test setup refuses to run unless `TEST_DATABASE_URL` points at a database on your own machine.
+- `tests/components` renders UI components and pages with React Testing Library in a simulated browser (jsdom). These tests find elements the way a screen reader would, by role and accessible name, and use the keyboard and mouse as a person would: the rating control, form validation and error focus, the header's signed-in and signed-out states, and toast messages.
+- `tests/integration` runs against `gaming_atlas_test`. Each test run rebuilds that database from the migrations, and every test starts with empty tables. These tests cover the database rules (one review per user per game, a review's platform must be one the game shipped on, auto-adding a reviewed game to Played, the stats view) and the IGDB import's database writes, and they call API route handlers and page data loaders (`getServerSideProps`) directly. Tests never call IGDB: the IGDB client is tested against a fake server. The test setup refuses to run unless `TEST_DATABASE_URL` points at a database on your own machine.
 
 The database container must be running for integration tests (`docker compose up -d`).
 

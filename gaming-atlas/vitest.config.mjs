@@ -34,6 +34,15 @@ export default defineConfig({
       {
         ...shared,
         test: {
+          name: 'components',
+          environment: 'jsdom',
+          include: ['tests/components/**/*.test.js'],
+          setupFiles: ['tests/setup/components.js'],
+        },
+      },
+      {
+        ...shared,
+        test: {
           name: 'integration',
           environment: 'node',
           include: ['tests/integration/**/*.test.js'],

@@ -1,7 +1,8 @@
+/* Shared by the 404 and 500 pages. */
 .page {
   position: relative;
   isolation: isolate;
-  min-height: 100vh;
+  min-height: 70vh;
   display: grid;
   align-content: end;
   padding: var(--space-8) var(--page-gutter) var(--space-7);
@@ -42,19 +43,7 @@
 }
 
 .action {
-  display: inline-block;
   margin-top: var(--space-6);
-  padding: var(--space-3) var(--space-5);
-  border-radius: var(--radius-sm);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform var(--duration-quick) var(--ease-settle);
-}
-
-.action:hover {
-  transform: translateY(-1px);
 }
 
 /* On narrow screens the contours fill the whole background, kept faint behind the text. */
