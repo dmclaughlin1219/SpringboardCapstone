@@ -6,6 +6,8 @@
 -- NOTE: this single file is the reference snapshot of the schema.
 -- In the app repo it is split into numbered migrations (db/migrations/);
 -- the DEV-ONLY drop block below is NOT part of the migrations.
+-- Migration files omit BEGIN/COMMIT; the migration runner wraps each
+-- file in its own transaction.
 -- =====================================================================
 
 BEGIN;
@@ -41,6 +43,9 @@ CREATE TABLE users (
     bio            TEXT,
     avatar_url     TEXT,
     created_at     TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    updated_at     TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    -- Usernames are public handles (profile URLs, review bylines); people log in
+    -- with their email, which is never shown publicly.
     CONSTRAINT username_format CHECK (username ~ '^[A-Za-z0-9_]{3,30}$')
 );
 
@@ -128,7 +133,8 @@ CREATE TABLE user_platforms (
 -- ---------------------------------------------------------------------
 -- editorial_reviews  (the website's own review and score)
 -- One per game for now; drop the UNIQUE constraint to allow multiple critics.
--- Written by users with role 'editor' or 'admin'.
+-- Written by users with role 'editor' or 'admin'. author_id is whoever saved
+-- the current text most recently.
 -- ---------------------------------------------------------------------
 CREATE TABLE editorial_reviews (
     id            BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -137,7 +143,10 @@ CREATE TABLE editorial_reviews (
     score         NUMERIC(2,1) NOT NULL CHECK (score BETWEEN 1 AND 5),  -- e.g. 4.5
     headline      VARCHAR(200),
     body          TEXT         NOT NULL,
-    published_at  TIMESTAMPTZ  NOT NULL DEFAULT now()
+    published_at  TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    updated_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    -- Whole or half points only: 4.5 passes, 4.3 fails (4.3 * 2 = 8.6, not whole).
+    CONSTRAINT editorial_score_half_steps CHECK (score * 2 = trunc(score * 2))
 );
 
 -- ---------------------------------------------------------------------
@@ -191,8 +200,16 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+CREATE TRIGGER users_set_updated_at
+    BEFORE UPDATE ON users
+    FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+
 CREATE TRIGGER games_set_updated_at
     BEFORE UPDATE ON games
+    FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+
+CREATE TRIGGER editorial_reviews_set_updated_at
+    BEFORE UPDATE ON editorial_reviews
     FOR EACH ROW EXECUTE FUNCTION set_updated_at();
 
 CREATE TRIGGER reviews_set_updated_at
@@ -225,18 +242,21 @@ CREATE TRIGGER reviews_autoadd_played_trg
 -- game_stats view: aggregate user score per game
 -- Always up to date, no denormalized columns to keep in sync.
 -- The per-star counts power the rating histogram on the game page.
+-- Casts: COUNT() returns bigint and AVG()/NUMERIC return numeric, which the
+-- Node pg driver hands back as strings. ::int and ::float8 make them arrive
+-- as plain JavaScript numbers.
 -- ---------------------------------------------------------------------
 CREATE VIEW game_stats AS
 SELECT
     g.id AS game_id,
-    ROUND(AVG(r.rating)::numeric, 2)         AS avg_user_rating,
-    COUNT(r.id)                              AS review_count,
-    COUNT(*) FILTER (WHERE r.rating = 1)     AS rating_1_count,
-    COUNT(*) FILTER (WHERE r.rating = 2)     AS rating_2_count,
-    COUNT(*) FILTER (WHERE r.rating = 3)     AS rating_3_count,
-    COUNT(*) FILTER (WHERE r.rating = 4)     AS rating_4_count,
-    COUNT(*) FILTER (WHERE r.rating = 5)     AS rating_5_count,
-    er.score                                 AS editorial_score
+    ROUND(AVG(r.rating)::numeric, 2)::float8           AS avg_user_rating,
+    COUNT(r.id)::int                                   AS review_count,
+    (COUNT(*) FILTER (WHERE r.rating = 1))::int        AS rating_1_count,
+    (COUNT(*) FILTER (WHERE r.rating = 2))::int        AS rating_2_count,
+    (COUNT(*) FILTER (WHERE r.rating = 3))::int        AS rating_3_count,
+    (COUNT(*) FILTER (WHERE r.rating = 4))::int        AS rating_4_count,
+    (COUNT(*) FILTER (WHERE r.rating = 5))::int        AS rating_5_count,
+    er.score::float8                                   AS editorial_score
 FROM games g
 LEFT JOIN reviews r            ON r.game_id  = g.id
 LEFT JOIN editorial_reviews er ON er.game_id = g.id
@@ -248,11 +268,15 @@ COMMIT;
 -- Query notes (used by the API; parameters shown as $1, $2 ...)
 -- =====================================================================
 --
--- Title search (full-text, ranked), with a prefix fallback for partial words:
+-- Title search (full-text, ranked), with a prefix fallback for partial words.
+-- $1 is the raw search text. $2 is the same text with LIKE's special
+-- characters escaped in application code first (\ becomes \\, % becomes \%,
+-- _ becomes \_), so a user typing "100%" searches for a literal percent sign
+-- instead of a wildcard:
 --   SELECT g.*, ts_rank(g.search_vector, websearch_to_tsquery('english', $1)) AS rank
 --   FROM games g
 --   WHERE g.search_vector @@ websearch_to_tsquery('english', $1)
---      OR lower(g.title) LIKE lower($1) || '%'
+--      OR lower(g.title) LIKE lower($2) || '%' ESCAPE '\'
 --   ORDER BY rank DESC, g.title;
 --
 -- Platform-aware review sort ("Most relevant to you"):

@@ -24,9 +24,25 @@ A rough draft of the pages, API routes, and expected responses for Gaming Atlas.
 ## Conventions
 
 * All API routes live under `/api` and return JSON.
+* **JSON field names are camelCase** (`platformId`, `avgUserRating`); database columns stay snake_case. The query layer converts between them.
 * **Standard error shape** for every failure:
   `{ "error": { "code": "VALIDATION_ERROR", "message": "Human readable", "fields": { "rating": "Must be 1-5" } } }` (`fields` only on validation errors)
-* **Pagination:** list routes accept `?page=1&limit=24` (max 48) and return `{ "items": [...], "page": 1, "limit": 24, "total": 312 }`.
+* **Error codes**, one per status:
+
+  | Status | Code |
+  |---|---|
+  | 400 | `VALIDATION_ERROR` |
+  | 401 | `UNAUTHORIZED` |
+  | 403 | `FORBIDDEN` |
+  | 404 | `NOT_FOUND` |
+  | 405 | `METHOD_NOT_ALLOWED` (response includes an `Allow` header listing the supported methods) |
+  | 409 | `CONFLICT` |
+  | 429 | `RATE_LIMITED` |
+  | 500 | `INTERNAL_ERROR` (generic message; details are only logged on the server) |
+  | 503 | `SERVICE_UNAVAILABLE` |
+
+* **Pagination:** list routes accept `?page=1&limit=24` (max 48) and return `{ "items": [...], "page": 1, "limit": 24, "total": 312 }`. Exception: `GET /api/library` (your own library) is returned in full; see that route.
+* **Repeated filter params:** values of the same param are combined with OR, different params with AND. `?platform=ps5&platform=switch&genre=rpg` means "RPGs available on PS5 or Switch".
 * Auth is a signed JWT in an httpOnly cookie. Data routes return **401** when not logged in; pages **redirect** to `/login?next=<path>`.
 * Any route may respond with **500** IF a "general server error happened".
 
@@ -55,26 +71,30 @@ A rough draft of the pages, API routes, and expected responses for Gaming Atlas.
 
 **API Endpoint = POST => "/api/auth/register" => Result**
 
+* Body: `{ "username", "email", "password" }`
+  * `username`: 3-30 letters, numbers, or underscores (the public handle used in `/u/[username]` and on reviews)
+  * `email`: a valid email address, at most 255 characters (used to log in; never shown publicly)
+  * `password`: 8-72 bytes (bcrypt ignores anything past 72 bytes, so longer passwords are rejected rather than silently truncated)
 * A successful response will respond with **201**, set the session cookie, and return the new user (the page then navigates to `/library`)
 * An error response will respond with **400** and show Register errors (missing fields, invalid email, weak password, bad username format)
-* A response may respond with **409** IF the username or email is already taken
+* A response may respond with **409** IF the username or email is already taken (both checks are case-insensitive)
 
 **API Endpoint = POST => "/api/auth/login" => Result**
 
+* Body: `{ "email", "password" }` (users log in with their email address)
 * A successful response will respond with **200**, set the session cookie, and return the user (the page then navigates to the `next` path or `/library`)
 * An error response will respond with **400** IF the input is malformed (missing fields)
 * A response may respond with **401** IF the credentials are wrong (the message is deliberately generic and does not say whether the user exists)
-* A response may respond with **429** IF there were too many login attempts from one IP
+* A response may respond with **429** IF there were too many failed login attempts from one IP (10 per 15 minutes)
 
 **API Endpoint = POST => "/api/auth/logout" => Result**
 
-* A successful response will respond with **200**, clear the cookie (the page then navigates to the Landing Page)
-* A response may respond with **401** IF the User is not logged in
+* A successful response will always respond with **200** and clear the cookie, even if the session had already expired, so logging out can never fail (the page then navigates to the Landing Page)
 
 **API Endpoint = GET => "/api/auth/me" => Result**
 
-* A successful response will respond with **200** and the current user (id, username, role, avatar, and the platforms they play on)
-* A response may respond with **401** IF not logged in (the front-end uses this to build its Auth context on page load)
+* A successful response will respond with **200** and `{ "user": { ... } }` for a logged-in user (id, username, role, avatar, and the platforms they play on)
+* A logged-out visitor also gets **200**, with `{ "user": null }`. Being logged out is a normal state for this route, not an error (the front-end uses this to build its Auth context on page load)
 
 ---
 
@@ -85,7 +105,11 @@ A rough draft of the pages, API routes, and expected responses for Gaming Atlas.
 * A successful response will show a paginated list of games with cover, platforms, genres, average rating, and review count
 * We can search by title with `?q=<title>` (ranked full-text search, plus prefix matching for partial words)
 * We can filter with `?platform=<slug>` and `?genre=<slug>` (repeat the param to filter by several)
-* We can sort with `?sort=<relevance | rating | title | release_date>` (`relevance` is the default when `q` is present)
+* We can sort with `?sort=<relevance | rating | title | release_date>`; the Browse page has a control to change it
+  * `relevance`: best full-text match first. It is the default when `q` is present; without `q` it falls back to `rating`
+  * `rating` (default without `q`): highest average user rating first; games with no ratings come last; ties go to the game with more reviews, then by title
+  * `title`: A to Z
+  * `release_date`: newest first; games with no release date come last
 * A response may respond with **200** and an empty list IF no games match the search or filters
 * A response may respond with **400** IF a query param is invalid
 
@@ -107,13 +131,14 @@ A rough draft of the pages, API routes, and expected responses for Gaming Atlas.
 
 * A successful response will show paginated community reviews for a game (reviewer username/avatar, rating, text, platform played on, date)
 * We can sort with `?sort=<newest | highest | lowest | my_platforms>`
-* **`my_platforms`** (logged-in only; `401` otherwise) lists reviews from platforms the viewer plays on first, then everything else, newest first inside each group. The viewer's platforms come from Settings (`user_platforms`).
+* **`my_platforms`** (logged-in only; `401` otherwise) lists reviews from platforms the viewer plays on first, then everything else, newest first inside each group. The viewer's platforms come from Settings (`user_platforms`). If the viewer hasn't chosen any platforms, the result is the same as `newest`, and the page suggests setting platforms in Settings.
 * We can filter by platform with `?platform=<slug>`
 * A response may respond with **200** and an empty list IF the game has no reviews
 * A response may respond with **404** IF the game is not found
 
 **API Endpoint = POST => "/api/games/[slug]/reviews" => Result**
 
+* Body: `{ "rating": 1-5, "body": "text or null", "platformId": 4 or null }`. `body` is at most 5,000 characters; a blank or whitespace-only `body` is saved as no text.
 * A successful response will respond with **201** that you have SUCCESSFULLY posted a rating (1-5 stars), an optional written review, and an optional platform played on. The response includes the review **and** the user's list entry (if the game was not on any list, it was automatically added to *Played*; if it was already on a list, that list is unchanged)
 * A response may respond with **401** IF a User is NOT Logged In (the front-end redirects to Login/Register)
 * A response may respond with **400** IF a User input error occurred (rating outside 1-5, text too long, or a platform the game was not released on)
@@ -122,6 +147,7 @@ A rough draft of the pages, API routes, and expected responses for Gaming Atlas.
 
 **API Endpoint = PUT => "/api/reviews/[id]" => Result**
 
+* Replaces the whole review, with the same body as POST: `rating` is required; `body` and `platformId` may be `null`
 * A successful response will respond with **200** that the review was updated
 * A response may respond with **401** IF NOT Logged In
 * A response may respond with **403** IF the review belongs to another User
@@ -141,7 +167,8 @@ A rough draft of the pages, API routes, and expected responses for Gaming Atlas.
 
 **API Endpoint = PUT => "/api/games/[slug]/editorial" => Result**
 
-* A successful response will respond with **201** (created) or **200** (updated) with the Gaming Atlas editorial score (1-5, half-points allowed), headline, and body
+* A successful response will respond with **201** (created) or **200** (updated) with the Gaming Atlas editorial score (1-5 in whole or half points, e.g. 4 or 4.5, not 4.3), headline, and body
+* Any editor or admin may update an existing editorial review; the author becomes whoever saved it last, so the byline always matches the text
 * A response may respond with **401** IF NOT Logged In
 * A response may respond with **403** IF the User's role is not `editor` or `admin`
 * A response may respond with **400** IF a User input error occurred
@@ -161,6 +188,7 @@ A rough draft of the pages, API routes, and expected responses for Gaming Atlas.
 **API Endpoint = GET => "/api/library" => Result**
 
 * A successful response will return the User's full game library (each entry with the game's title, slug, cover, and the User's own rating if any)
+* **Not paginated:** returns `{ "items": [...], "total": 87 }` with every entry, because the front-end keeps the whole library in memory to show each game's list status everywhere on the site
 * We can filter by list with `?list=<played | playing | want_to_play>`
 * A response may respond with **200** and an empty list IF the library is empty
 * A response may respond with **401** IF NOT Logged In (the `/library` *page* redirects to `/login` instead)
@@ -191,7 +219,7 @@ A rough draft of the pages, API routes, and expected responses for Gaming Atlas.
 
 **API Endpoint = GET => "/api/users/[username]/library" => Result**
 
-* A successful response will show that User's public game library; we can filter with `?list=<played | playing | want_to_play>`
+* A successful response will show that User's public game library (paginated); we can filter with `?list=<played | playing | want_to_play>`
 * A response may respond with **404** IF the User is not found
 
 **API Endpoint = GET => "/api/users/[username]/reviews" => Result**
@@ -202,12 +230,13 @@ A rough draft of the pages, API routes, and expected responses for Gaming Atlas.
 **API Endpoint = GET => "/api/users" => Result**
 
 * A successful response will show all Users (paginated)
-* We can sort Users by number of reviews with `?sort=reviews`
+* We can sort with `?sort=<username | reviews | newest>`: `username` A to Z (default), `reviews` most reviews first, `newest` most recent members first
 * A response may respond with **401** IF NOT Logged In (the `/users` *page* redirects to `/login`)
 
 **API Endpoint = PATCH => "/api/me" => Result**
 
 * A successful response will respond with **200** that the profile (bio, avatar URL) was updated
+* `avatarUrl` must be an `https://` URL of at most 500 characters, or `null` to remove it. Avatars are shown with a plain `<img>` tag, because Next's image component only loads images from hosts listed in the config
 * A response may respond with **401** IF NOT Logged In, or **400** IF a User input error occurred
 
 **API Endpoint = PUT => "/api/me/platforms" => Result**
@@ -223,14 +252,15 @@ A rough draft of the pages, API routes, and expected responses for Gaming Atlas.
 **API Endpoint = GET => "/api/health" => Result**
 
 * Responds **200** `{ "status": "ok" }` and confirms the database connection works (used by Render's health check)
+* Responds **503** `SERVICE_UNAVAILABLE` if the database can't be reached, so Render marks the service unhealthy
 
 ---
 
 ## Planned file layout (Pages Router)
 
 ```text
-pages/
-  _app.js  _document.js  index.js  login.js  register.js  library.js  profile.js  settings.js
+src/pages/
+  _app.js  _document.js  404.js  index.js  login.js  register.js  library.js  profile.js  settings.js
   games/index.js            games/[slug].js
   u/[username].js           users/index.js
   api/
