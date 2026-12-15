@@ -4,7 +4,6 @@
   overflow: hidden;
   pointer-events: none;
   color: var(--color-contour);
-  opacity: 0.22;
 }
 
 .field svg {

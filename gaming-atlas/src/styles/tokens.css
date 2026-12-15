@@ -30,7 +30,9 @@
   --color-text: light-dark(#0e1a1c, #ebe0c8);
   --color-text-muted: light-dark(#4e5a55, #b9ae96);
   --color-rule: light-dark(#c9bc9f, #2a3f42);
-  --color-contour: light-dark(#8a7a55, #b9ae96);
+  /* Decorative lines carry their own transparency so each theme can have its own strength:
+     parchment needs darker, stronger lines than ink to be equally visible. */
+  --color-contour: light-dark(rgb(92 72 36 / 0.45), rgb(185 174 150 / 0.22));
 
   /* ---- Accents ---- */
   --color-accent: #e4572e; /* vermilion fill: CTAs, active states */
