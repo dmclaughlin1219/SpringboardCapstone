@@ -2,7 +2,7 @@
 
 A place to chart the games you've played. Rate games from 1 to 5, write reviews, and keep three lists: **Played**, **Playing**, and **Want to Play**. Community reviews can be sorted so that reviews from people on your own platforms come first.
 
-> **Status:** under active development. The project foundation, database schema, and IGDB game import are in place. Features are being added in stages; this README grows with them.
+> **Status:** under active development. The project foundation, database schema, IGDB game import, and account API (register, log in, log out) are in place. Features are being added in stages; this README grows with them.
 
 ## Tech stack
 
@@ -51,7 +51,13 @@ You need [Node.js](https://nodejs.org/) 20.9 or newer and [Docker Desktop](https
    npm run db:import
    ```
 
-6. Start the app:
+6. Create the admin and editor accounts. Fill in the `ADMIN_*` and `EDITOR_*` values in `.env` first:
+
+   ```bash
+   npm run db:seed
+   ```
+
+7. Start the app:
 
    ```bash
    npm run dev
@@ -87,6 +93,23 @@ All secrets stay on the server. None are exposed to the browser.
 | `npm run db:migrate:test` | Apply pending migrations to `TEST_DATABASE_URL`                                                          |
 | `npm run db:reset`        | Delete everything in the local dev database and rebuild it (refuses to run against a non-local database) |
 | `npm run db:import`       | Import the 1,500 most-rated games from IGDB into `DATABASE_URL` (add `-- --limit=200` for fewer)         |
+| `npm run db:seed`         | Create or update the admin and editor accounts from `.env` in `DATABASE_URL`                             |
+
+## Accounts and sessions
+
+People sign up with a public username, an email, and a password, and log in with their email. The email is never shown to anyone else. Passwords are stored only as bcrypt hashes (cost 12).
+
+Logging in sets an `atlas_session` cookie holding a signed token (a JWT signed with `JWT_SECRET`) that contains the user id and expires after 7 days. The cookie is:
+
+- `HttpOnly`, so page scripts can't read it.
+- `SameSite=Lax`, so other sites can't make requests to our API with it attached.
+- `Secure` in production, so it is only sent over HTTPS.
+
+On every request the server reloads the user from the database, so a deleted account or a role change takes effect immediately.
+
+A wrong password and an unknown email get the same "Incorrect email or password" answer, and take about the same time, so the login form can't be used to find out who has an account. After 10 failed attempts from one IP address within 15 minutes, login returns `429` until the oldest attempt is 15 minutes old.
+
+There are three roles. `user` is everyone who registers. `editor` can write the site's own editorial reviews. `admin` can do that and also delete any user review. `npm run db:seed` creates one admin and one editor from the `ADMIN_*` and `EDITOR_*` variables. Running it again updates those two accounts to match `.env`, so it is also how you change their passwords.
 
 ## Database
 
