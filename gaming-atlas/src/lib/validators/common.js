@@ -25,6 +25,9 @@ export const slugSchema = z
   .regex(/^[a-z0-9]+(?:-+[a-z0-9]+)*$/, 'Not a valid slug.')
   .max(220, 'Not a valid slug.');
 
+// Numeric ids in URLs (/api/library/42). Callers treat a malformed id like an unknown one.
+export const idParamSchema = z.coerce.number().int().positive().max(Number.MAX_SAFE_INTEGER);
+
 // A param that may appear several times: always produces an array (empty when absent).
 export function repeatedParam(itemSchema, { max = 20, label = 'value' } = {}) {
   return z
