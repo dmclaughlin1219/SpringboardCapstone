@@ -270,7 +270,7 @@ describe('GET /api/games/[slug]', () => {
       editorial: {
         score: 4.5,
         body: 'A triumph.',
-        author: { username: 'atlas_editor', avatarUrl: null },
+        author: { username: 'atlas_editor', avatarIcon: null },
       },
       myListStatus: null,
       myReview: null,

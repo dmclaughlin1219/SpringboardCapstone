@@ -52,6 +52,8 @@ const pairs = [
   ['--color-rating-edge', '--color-surface', 3],
   ['--color-rating-empty', '--color-bg', 3],
   ['--color-rating-empty', '--color-surface', 3],
+  ['--color-emblem', '--color-bg', 3],
+  ['--color-emblem', '--color-surface', 3],
 ];
 
 describe('color tokens meet WCAG AA', () => {

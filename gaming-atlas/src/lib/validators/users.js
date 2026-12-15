@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { AVATAR_ICON_KEYS } from '../avatars';
 import { limitSchema, pageSchema } from './common';
 
 export const USER_SORTS = ['username', 'reviews', 'newest'];
@@ -21,33 +22,30 @@ const bioSchema = z
   .max(MAX_BIO_LENGTH, `Bio must be at most ${MAX_BIO_LENGTH} characters.`)
   .transform((bio) => bio || null);
 
-const avatarUrlSchema = z
-  .url({
-    protocol: /^https$/,
-    hostname: z.regexes.domain,
-    error: 'Avatar must be an https:// image URL.',
-  })
-  .max(500, 'Avatar URL must be at most 500 characters.');
+// One of the avatar icons, or null for the member's initial.
+const avatarIconSchema = z
+  .enum(AVATAR_ICON_KEYS, { error: 'Choose one of the avatar icons.' })
+  .nullable();
 
 // PATCH semantics: only the fields that are sent change. A blank bio is stored as no bio.
 export const updateProfileSchema = z
   .object({
     bio: bioSchema.nullable().optional(),
-    avatarUrl: avatarUrlSchema.nullable().optional(),
+    avatarIcon: avatarIconSchema.optional(),
   })
-  .refine((body) => body.bio !== undefined || body.avatarUrl !== undefined, {
-    message: 'Send bio and/or avatarUrl.',
+  .refine((body) => body.bio !== undefined || body.avatarIcon !== undefined, {
+    message: 'Send bio and/or avatarIcon.',
     path: ['_'],
   });
 
-// The Settings form sends both fields as text; an empty avatar box means "no avatar".
+// The Settings form keeps every value as text, so the "Your initial" choice is ''.
 export const profileFormSchema = z.object({
   bio: bioSchema,
-  avatarUrl: z
+  avatarIcon: z
     .string()
     .trim()
-    .transform((url) => url || null)
-    .pipe(avatarUrlSchema.nullable()),
+    .transform((icon) => icon || null)
+    .pipe(avatarIconSchema),
 });
 
 export const setPlatformsSchema = z.object({

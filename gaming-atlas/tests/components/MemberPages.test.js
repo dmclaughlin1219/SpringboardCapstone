@@ -133,14 +133,18 @@ describe('ProfileShelf', () => {
 
 describe('Settings page', () => {
   const user = { ...sampleUser, platforms: [{ id: 130, name: 'Nintendo Switch', slug: 'switch' }] };
-  const renderSettings = (profile = { bio: 'Metroidvanias, mostly.', avatarUrl: null }) =>
+  const renderSettings = (profile = { bio: 'Metroidvanias, mostly.', avatarIcon: null }) =>
     renderWithProviders(<SettingsPage profile={profile} platforms={platforms} />, { user });
 
-  it('saves the profile and confirms it', async () => {
+  it('saves the chosen avatar icon with the bio', async () => {
     const fetchMock = mockFetch({ status: 200, body: { user: {} } });
     renderSettings();
-    const avatar = screen.getByRole('textbox', { name: 'Avatar image URL' });
-    await userEvent.type(avatar, 'https://images.example.com/me.png');
+    const compass = screen.getByRole('radio', { name: 'Compass' });
+    expect(screen.getByRole('radio', { name: 'Your initial' })).toBeChecked();
+    expect(screen.getAllByRole('radio')).toHaveLength(13);
+
+    await userEvent.click(compass);
+    expect(compass).toBeChecked();
     await userEvent.click(screen.getByRole('button', { name: 'Save profile' }));
 
     expect(await screen.findByText('Profile saved.')).toBeInTheDocument();
@@ -150,24 +154,19 @@ describe('Settings page', () => {
         method: 'PATCH',
         body: JSON.stringify({
           bio: 'Metroidvanias, mostly.',
-          avatarUrl: 'https://images.example.com/me.png',
+          avatarIcon: 'compass',
         }),
       }),
     );
   });
 
-  it('refuses an avatar address that is not https before sending anything', async () => {
-    const fetchMock = mockFetch();
-    renderSettings();
-    const avatar = screen.getByRole('textbox', { name: 'Avatar image URL' });
-    await userEvent.type(avatar, 'http://images.example.com/me.png');
-    await userEvent.click(screen.getByRole('button', { name: 'Save profile' }));
-    expect(avatar).toHaveAccessibleDescription(/Avatar must be an https:\/\/ image URL\./);
-    expect(fetchMock).not.toHaveBeenCalled();
+  it('starts on the icon already saved', () => {
+    renderSettings({ bio: '', avatarIcon: 'sword' });
+    expect(screen.getByRole('radio', { name: 'Sword' })).toBeChecked();
   });
 
   it('counts bio characters against the limit', async () => {
-    renderSettings({ bio: '', avatarUrl: null });
+    renderSettings({ bio: '', avatarIcon: null });
     await userEvent.type(screen.getByRole('textbox', { name: 'Bio' }), 'Soulslikes');
     expect(screen.getByText(/^10 \/ 500/)).toBeInTheDocument();
   });

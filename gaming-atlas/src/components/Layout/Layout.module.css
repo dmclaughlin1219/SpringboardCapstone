@@ -1,8 +1,45 @@
 .shell {
   position: relative;
+  isolation: isolate;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* The distance from the window edge to where the type starts: the centering gap
+   outside the page measure, plus the gutter inside it. */
+.marginLeft,
+.marginRight {
+  display: none;
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  width: calc((100% - min(100%, var(--page-max))) / 2 + 18rem);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.marginLeft {
+  left: 0;
+  mask-image: linear-gradient(to right, black 42%, transparent);
+}
+
+.marginRight {
+  right: 0;
+  mask-image: linear-gradient(to left, black 42%, transparent);
+}
+
+.marginSheet {
+  position: relative;
+  height: 70vh;
+}
+
+@media (min-width: 800px) {
+  .marginLeft,
+  .marginRight {
+    display: block;
+  }
 }
 
 .main {
@@ -44,6 +81,7 @@
   .rails {
     display: block;
     position: absolute;
+    z-index: 1;
     inset: 0;
     pointer-events: none;
   }

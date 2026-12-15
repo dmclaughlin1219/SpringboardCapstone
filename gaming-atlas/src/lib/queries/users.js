@@ -8,7 +8,7 @@ import { conflict, validationError } from '@/lib/errors';
 // LEFT JOINs keep users who haven't picked any platforms; for them json_agg would build
 // [null], so the FILTER drops the empty row and COALESCE turns "nothing" into [].
 const SESSION_USER_SQL = `
-  SELECT u.id, u.username, u.role, u.avatar_url,
+  SELECT u.id, u.username, u.role, u.avatar_icon,
          COALESCE(
            json_agg(
              json_build_object('id', p.id, 'name', p.name, 'slug', p.slug, 'family', p.family)
@@ -28,7 +28,7 @@ function toSessionUser(row) {
     id: row.id,
     username: row.username,
     role: row.role,
-    avatarUrl: row.avatar_url,
+    avatarIcon: row.avatar_icon,
     platforms: row.platforms,
   };
 }
@@ -69,7 +69,7 @@ export async function findUserIdByUsername(username) {
 // refer to u.id from the row it's attached to.
 export async function getPublicProfile(username) {
   const { rows } = await query(
-    `SELECT u.id, u.username, u.role, u.bio, u.avatar_url, u.created_at,
+    `SELECT u.id, u.username, u.role, u.bio, u.avatar_icon, u.created_at,
             l.played, l.playing, l.want_to_play, l.total AS library_total,
             r.review_count, r.avg_rating_given
      FROM users u
@@ -95,7 +95,7 @@ export async function getPublicProfile(username) {
     username: row.username,
     role: row.role,
     bio: row.bio,
-    avatarUrl: row.avatar_url,
+    avatarIcon: row.avatar_icon,
     memberSince: row.created_at,
     listCounts: {
       played: row.played,
@@ -119,7 +119,7 @@ const USER_ORDER_BY = {
 export async function listUsers({ sort = 'username', page = 1, limit = 24 }) {
   const [pageResult, countResult] = await Promise.all([
     query(
-      `SELECT u.username, u.role, u.avatar_url, u.created_at,
+      `SELECT u.username, u.role, u.avatar_icon, u.created_at,
               COALESCE(rc.n, 0)::int AS review_count,
               COALESCE(lc.n, 0)::int AS library_count
        FROM users u
@@ -136,7 +136,7 @@ export async function listUsers({ sort = 'username', page = 1, limit = 24 }) {
     items: pageResult.rows.map((row) => ({
       username: row.username,
       role: row.role,
-      avatarUrl: row.avatar_url,
+      avatarIcon: row.avatar_icon,
       memberSince: row.created_at,
       reviewCount: row.review_count,
       libraryCount: row.library_count,
@@ -152,14 +152,14 @@ export async function updateProfile(userId, changes) {
   await query(
     `UPDATE users SET
        bio        = CASE WHEN $2::boolean THEN $3 ELSE bio END,
-       avatar_url = CASE WHEN $4::boolean THEN $5 ELSE avatar_url END
+       avatar_icon = CASE WHEN $4::boolean THEN $5 ELSE avatar_icon END
      WHERE id = $1`,
     [
       userId,
       changes.bio !== undefined,
       changes.bio ?? null,
-      changes.avatarUrl !== undefined,
-      changes.avatarUrl ?? null,
+      changes.avatarIcon !== undefined,
+      changes.avatarIcon ?? null,
     ],
   );
 }

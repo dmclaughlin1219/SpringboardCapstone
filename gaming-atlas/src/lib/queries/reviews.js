@@ -5,7 +5,7 @@ import { igdbImageUrl } from '@/lib/igdbImages';
 // A review with its author and the platform it was played on (LEFT JOIN: optional).
 const REVIEW_COLUMNS = `
   r.id, r.game_id, r.rating, r.body, r.created_at, r.updated_at,
-  u.username, u.avatar_url,
+  u.username, u.avatar_icon,
   p.id AS platform_id, p.name AS platform_name, p.slug AS platform_slug`;
 const REVIEW_FROM = `
   FROM reviews r
@@ -24,7 +24,7 @@ function toReview(row) {
     platform: row.platform_id
       ? { id: row.platform_id, name: row.platform_name, slug: row.platform_slug }
       : null,
-    user: { username: row.username, avatarUrl: row.avatar_url },
+    user: { username: row.username, avatarIcon: row.avatar_icon },
   };
   if (row.on_my_platform !== undefined) review.onMyPlatform = row.on_my_platform;
   return review;

@@ -8,7 +8,12 @@
 
 .heroContours {
   z-index: -1;
-  mask-image: linear-gradient(to bottom, black 20%, transparent 95%);
+  mask-image: linear-gradient(to bottom, black 35%, transparent 78%);
+}
+
+/* One contour in the bare top-left corner. It fades before the headline. */
+.heroCorner {
+  display: none;
 }
 
 .heroInner {
@@ -92,10 +97,22 @@
   color: var(--color-text-muted);
 }
 
-/* Wide screens: the contours move to the right half so the headline sits on clear paper. */
+/* Wide screens: the lines fill the open right side and fade out across the headline. */
 @media (min-width: 900px) {
   .heroContours {
-    mask-image: linear-gradient(to right, transparent 30%, black 75%);
+    mask-image: linear-gradient(to right, transparent 16%, black 58%);
+  }
+
+  .heroCorner {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: min(40rem, 44%);
+    height: 16rem;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom right, black 18%, transparent 72%);
   }
 
   .heroInner {
@@ -149,8 +166,11 @@
   font-weight: 600;
 }
 
-/* ---- Continue playing: a strip that scrolls sideways ---- */
+/* ---- Continue playing: a strip that scrolls sideways ----
+   Items are sized like the grid cards below. A fraction of the next item shows on
+   narrower screens so it's clear the strip scrolls. */
 .strip {
+  --visible: 2.3;
   display: flex;
   gap: var(--space-4);
   margin: 0;
@@ -161,22 +181,42 @@
 }
 
 .stripItem {
-  flex: 0 0 132px;
+  flex: 0 0 calc((100% - (var(--visible) - 1) * var(--space-4)) / var(--visible));
+  min-width: 0;
   scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .strip {
+    --visible: 4.3;
+  }
+}
+
+@media (min-width: 960px) {
+  .strip {
+    --visible: 6;
+  }
 }
 
 .stripLink {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
   color: var(--color-text);
-  font-weight: 600;
-  font-size: var(--text-sm);
-  line-height: 1.3;
   text-decoration: none;
+}
+
+.stripTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 24;
+  line-height: 1.25;
 }
 
 .stripLink:hover .stripTitle {
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 .stripMeta {

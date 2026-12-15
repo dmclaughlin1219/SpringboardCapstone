@@ -208,7 +208,7 @@ describe('settings page data', () => {
     const viewer = await createUser({ bio: 'Handheld only.' });
     await createPlatform({ name: 'Nintendo Switch', slug: 'switch', family: 'Nintendo' });
     const { props } = await settingsProps(context({ session: await signedIn(viewer) }));
-    expect(props.profile).toEqual({ bio: 'Handheld only.', avatarUrl: null });
+    expect(props.profile).toEqual({ bio: 'Handheld only.', avatarIcon: null });
     expect(props.platforms.map((p) => p.slug)).toEqual(['switch']);
   });
 });

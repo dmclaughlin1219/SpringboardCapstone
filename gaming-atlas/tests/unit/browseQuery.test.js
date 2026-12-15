@@ -70,19 +70,20 @@ describe('formatMonthYear', () => {
 });
 
 describe('profileFormSchema', () => {
-  it('turns an empty avatar box into no avatar', () => {
-    expect(profileFormSchema.parse({ bio: '  Mostly roguelikes.  ', avatarUrl: '   ' })).toEqual({
+  it('turns a blank avatar choice into the initial', () => {
+    expect(profileFormSchema.parse({ bio: '  Mostly roguelikes.  ', avatarIcon: '   ' })).toEqual({
       bio: 'Mostly roguelikes.',
-      avatarUrl: null,
+      avatarIcon: null,
     });
   });
 
-  it('accepts an https image link and refuses plain http', () => {
-    expect(
-      profileFormSchema.parse({ bio: '', avatarUrl: 'https://example.com/me.png' }).avatarUrl,
-    ).toBe('https://example.com/me.png');
-    const result = profileFormSchema.safeParse({ bio: '', avatarUrl: 'http://example.com/me.png' });
+  it('accepts a known icon and refuses anything else', () => {
+    expect(profileFormSchema.parse({ bio: '', avatarIcon: 'compass' }).avatarIcon).toBe('compass');
+    const result = profileFormSchema.safeParse({
+      bio: '',
+      avatarIcon: 'https://example.com/me.png',
+    });
     expect(result.success).toBe(false);
-    expect(result.error.issues[0].path).toEqual(['avatarUrl']);
+    expect(result.error.issues[0].path).toEqual(['avatarIcon']);
   });
 });

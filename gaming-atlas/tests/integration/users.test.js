@@ -66,7 +66,7 @@ describe('GET /api/users/[username]', () => {
       username: 'alice',
       role: 'user',
       bio: 'Speedrunner.',
-      avatarUrl: null,
+      avatarIcon: null,
       memberSince: expect.any(String),
       listCounts: { played: 2, playing: 0, wantToPlay: 1, total: 3 },
       reviewCount: 2,
@@ -156,7 +156,7 @@ describe('GET /api/users', () => {
     expect(res.body.items[0]).toEqual({
       username: 'alice',
       role: 'user',
-      avatarUrl: null,
+      avatarIcon: null,
       memberSince: expect.any(String),
       reviewCount: 2,
       libraryCount: 3,
@@ -196,33 +196,32 @@ describe('PATCH /api/me', () => {
   it('updates the bio and avatar and returns the profile', async () => {
     const res = await patch({
       bio: '  Collector of RPGs.  ',
-      avatarUrl: 'https://example.com/me.png',
+      avatarIcon: 'compass',
     });
 
     expect(res.status).toBe(200);
     expect(res.body.user).toMatchObject({
       username: 'carol',
       bio: 'Collector of RPGs.',
-      avatarUrl: 'https://example.com/me.png',
+      avatarIcon: 'compass',
     });
   });
 
   it('only changes the fields that are sent', async () => {
-    await patch({ bio: 'First', avatarUrl: 'https://example.com/a.png' });
+    await patch({ bio: 'First', avatarIcon: 'sword' });
     const res = await patch({ bio: 'Second' });
-    expect(res.body.user).toMatchObject({ bio: 'Second', avatarUrl: 'https://example.com/a.png' });
+    expect(res.body.user).toMatchObject({ bio: 'Second', avatarIcon: 'sword' });
   });
 
   it('clears fields with null, and a blank bio counts as none', async () => {
-    await patch({ bio: 'Something', avatarUrl: 'https://example.com/a.png' });
-    const res = await patch({ bio: '   ', avatarUrl: null });
-    expect(res.body.user).toMatchObject({ bio: null, avatarUrl: null });
+    await patch({ bio: 'Something', avatarIcon: 'lantern' });
+    const res = await patch({ bio: '   ', avatarIcon: null });
+    expect(res.body.user).toMatchObject({ bio: null, avatarIcon: null });
   });
 
   it.each([
-    [{ avatarUrl: 'http://example.com/a.png' }, 'avatarUrl'],
-    [{ avatarUrl: 'javascript:alert(1)' }, 'avatarUrl'],
-    [{ avatarUrl: `https://example.com/${'a'.repeat(500)}` }, 'avatarUrl'],
+    [{ avatarIcon: 'http://example.com/a.png' }, 'avatarIcon'],
+    [{ avatarIcon: 'not-an-icon' }, 'avatarIcon'],
     [{ bio: 'x'.repeat(501) }, 'bio'],
     [{ bio: 42 }, 'bio'],
     [{}, '_'],

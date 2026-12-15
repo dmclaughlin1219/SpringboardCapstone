@@ -41,12 +41,17 @@ CREATE TABLE users (
     password_hash  TEXT         NOT NULL,          -- bcrypt hash, never plain text
     role           user_role    NOT NULL DEFAULT 'user',
     bio            TEXT,
-    avatar_url     TEXT,
+    -- NULL means "show my initial". The keys match src/lib/avatars.js.
+    avatar_icon    VARCHAR(20),
     created_at     TIMESTAMPTZ  NOT NULL DEFAULT now(),
     updated_at     TIMESTAMPTZ  NOT NULL DEFAULT now(),
     -- Usernames are public handles (profile URLs, review bylines); people log in
     -- with their email, which is never shown publicly.
-    CONSTRAINT username_format CHECK (username ~ '^[A-Za-z0-9_]{3,30}$')
+    CONSTRAINT username_format CHECK (username ~ '^[A-Za-z0-9_]{3,30}$'),
+    CONSTRAINT avatar_icon_choice CHECK (
+        avatar_icon IN ('compass', 'map', 'spyglass', 'ships-wheel', 'crossbow', 'bow',
+                        'sword', 'shield', 'anchor', 'lantern', 'key', 'potion')
+    )
 );
 
 -- Case-insensitive uniqueness for username AND email

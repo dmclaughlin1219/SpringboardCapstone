@@ -235,7 +235,7 @@ export default function ReviewForm({ game, myReview, onSaved }) {
         as="textarea"
         name="body"
         label="Your review (optional)"
-        hint="What worked, what didn't, who it's for. Leave it blank to just rate."
+        hint="What worked, what didn&rsquo;t, who it&rsquo;s for. Leave it blank to just rate."
         rows={6}
         value={values.body}
         onChange={(event) => update('body', event.target.value)}

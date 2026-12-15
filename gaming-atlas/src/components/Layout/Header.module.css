@@ -2,7 +2,7 @@
   position: relative;
   z-index: 10;
   border-bottom: 1px solid var(--color-rule);
-  background: var(--color-bg);
+  background: transparent;
 }
 
 /* Small screens: brand and menu button on one row, search full width under them, and
@@ -28,12 +28,12 @@
   align-items: center;
   gap: var(--space-2);
   font-family: var(--font-display);
-  font-size: var(--text-lg);
+  font-size: 1.7rem;
   font-weight: 650;
   font-variation-settings:
-    'opsz' 36,
+    'opsz' 48,
     'SOFT' 40;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: var(--color-text);
   text-decoration: none;
 }
@@ -155,19 +155,6 @@
 
 .profileLink:hover span:last-child {
   text-decoration: underline;
-}
-
-.initial {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--color-rule);
-  border-radius: 50%;
-  background: var(--color-surface);
-  font-family: var(--font-display);
-  font-size: var(--text-sm);
-  font-weight: 650;
 }
 
 /* Wide screens: everything on one row. The menu wrapper steps out of the layout

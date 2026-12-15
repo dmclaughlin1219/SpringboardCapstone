@@ -52,7 +52,7 @@ describe('POST /api/games/[slug]/reviews', () => {
       rating: 5,
       body: 'One more run.',
       platform: { id: sw.id, name: 'Nintendo Switch', slug: 'switch' },
-      user: { username: 'author', avatarUrl: null },
+      user: { username: 'author', avatarIcon: null },
     });
     expect(res.body.libraryEntry).toMatchObject({ gameId: hades.id, status: 'played' });
   });

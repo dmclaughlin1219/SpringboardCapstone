@@ -56,6 +56,9 @@
   --color-rating-edge: light-dark(#77591c, #c29b45);
   --color-rating-empty: light-dark(#7a6f58, #6f8382);
 
+  /* ---- Avatar icons ---- */
+  --color-emblem: light-dark(#77591c, #c29b45);
+
   /* ---- Loading placeholders ---- */
   --color-skeleton: light-dark(#ddd0b3, #1d3236);
 

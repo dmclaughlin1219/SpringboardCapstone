@@ -148,7 +148,7 @@ export async function getGameBySlug(slug, viewerId = null) {
             er.score::float8 AS editorial_score, er.headline AS editorial_headline,
             er.body AS editorial_body, er.published_at AS editorial_published_at,
             er.updated_at AS editorial_updated_at,
-            ea.username AS editorial_author_username, ea.avatar_url AS editorial_author_avatar_url,
+            ea.username AS editorial_author_username, ea.avatar_icon AS editorial_author_avatar_icon,
             le.status AS my_list_status,
             mr.id AS my_review_id, mr.rating AS my_review_rating, mr.body AS my_review_body,
             mr.created_at AS my_review_created_at, mr.updated_at AS my_review_updated_at,
@@ -192,7 +192,7 @@ export async function getGameBySlug(slug, viewerId = null) {
             author: row.editorial_author_username
               ? {
                   username: row.editorial_author_username,
-                  avatarUrl: row.editorial_author_avatar_url,
+                  avatarIcon: row.editorial_author_avatar_icon,
                 }
               : null,
           },

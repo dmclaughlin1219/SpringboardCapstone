@@ -44,6 +44,9 @@ function Hero({ gameCount, loggedIn }) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <ContourField seed={1987} peaks={8} width={1600} className={styles.heroContours} />
+      <div className={styles.heroCorner}>
+        <ContourField seed={23} peaks={2} width={640} />
+      </div>
       <div className={styles.heroInner}>
         <h1 id="hero-title" className={styles.heroTitle}>
           Chart the games you&rsquo;ve played.
@@ -98,9 +101,13 @@ function ContinuePlaying({ entries }) {
           {entries.map((entry) => (
             <li key={entry.gameId} className={styles.stripItem}>
               <Link href={`/games/${entry.game.slug}`} className={styles.stripLink}>
-                <GameCover game={entry.game} sizes="140px" alt="" />
+                <GameCover
+                  game={entry.game}
+                  sizes="(min-width: 1760px) 270px, (min-width: 960px) 15vw, (min-width: 640px) 21vw, 40vw"
+                  alt=""
+                />
                 <span className={styles.stripTitle}>{entry.game.title}</span>
-              </Link>
+              </Link>{' '}
               <span className={styles.stripMeta}>
                 Since <time dateTime={entry.updatedAt}>{formatDate(entry.updatedAt)}</time>
               </span>

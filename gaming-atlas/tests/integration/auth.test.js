@@ -31,7 +31,7 @@ describe('POST /api/auth/register', () => {
       id: expect.any(Number),
       username: 'mapmaker',
       role: 'user',
-      avatarUrl: null,
+      avatarIcon: null,
       platforms: [],
     });
     expect(res.setCookie).toMatch(/HttpOnly/);

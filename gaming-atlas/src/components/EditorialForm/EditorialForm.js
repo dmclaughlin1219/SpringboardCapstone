@@ -119,7 +119,7 @@ export default function EditorialForm({ game, editorial, onSaved, onCancel }) {
         as="textarea"
         name="body"
         label="Log entry"
-        hint="How it plays, what stands out, and who it's for."
+        hint="How it plays, what stands out, and who it&rsquo;s for."
         rows={10}
         value={values.body}
         onChange={(event) => update('body', event.target.value)}

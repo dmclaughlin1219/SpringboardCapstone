@@ -134,7 +134,7 @@ export default function CommunityReviews({ slug, platforms, initial, loggedIn })
         <EmptyState
           tone="error"
           headingLevel={3}
-          title="The reviews didn't load."
+          title="The reviews didn&rsquo;t load."
           action={
             <Button variant="secondary" onClick={() => load(options, 1)}>
               Try again

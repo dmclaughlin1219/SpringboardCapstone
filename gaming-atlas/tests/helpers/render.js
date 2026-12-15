@@ -48,6 +48,6 @@ export const sampleUser = {
   id: 7,
   username: 'mapmaker',
   role: 'user',
-  avatarUrl: null,
+  avatarIcon: null,
   platforms: [],
 };

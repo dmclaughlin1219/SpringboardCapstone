@@ -5,7 +5,7 @@ import { query } from '@/lib/db';
 export async function getEditorial(gameId) {
   const { rows } = await query(
     `SELECT er.score::float8 AS score, er.headline, er.body, er.published_at, er.updated_at,
-            u.username, u.avatar_url
+            u.username, u.avatar_icon
      FROM editorial_reviews er
      LEFT JOIN users u ON u.id = er.author_id
      WHERE er.game_id = $1`,
@@ -19,7 +19,7 @@ export async function getEditorial(gameId) {
     body: row.body,
     publishedAt: row.published_at,
     updatedAt: row.updated_at,
-    author: row.username ? { username: row.username, avatarUrl: row.avatar_url } : null,
+    author: row.username ? { username: row.username, avatarIcon: row.avatar_icon } : null,
   };
 }
 

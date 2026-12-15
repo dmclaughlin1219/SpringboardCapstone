@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import { useState } from 'react';
-import Avatar from '@/components/Avatar/Avatar';
+import AvatarIcon from '@/components/Avatar/AvatarIcon';
 import Button from '@/components/Button/Button';
 import Field from '@/components/Field/Field';
 import PlatformChecklist from '@/components/PlatformChecklist/PlatformChecklist';
@@ -13,6 +13,7 @@ import { requirePageUser } from '@/lib/auth/pageAuth';
 import { toProps } from '@/lib/pageProps';
 import { listPlatforms } from '@/lib/queries/games';
 import { getPublicProfile } from '@/lib/queries/users';
+import { AVATAR_ICONS } from '@/lib/avatars';
 import { MAX_BIO_LENGTH, profileFormSchema } from '@/lib/validators/users';
 import styles from '@/styles/pages/Settings.module.css';
 
@@ -26,29 +27,72 @@ export async function getServerSideProps(context) {
   return {
     props: toProps({
       sessionUser: user,
-      profile: { bio: profile.bio, avatarUrl: profile.avatarUrl },
+      profile: { bio: profile.bio, avatarIcon: profile.avatarIcon },
       platforms,
     }),
   };
+}
+
+// The initial plus the adventure icons. The value '' is the initial; the form schema
+// turns it into null before it is saved.
+const AVATAR_CHOICES = [{ key: '', label: 'Your initial' }, ...AVATAR_ICONS];
+
+function AvatarPicker({ username, value, onChange, onBlur, error }) {
+  return (
+    <fieldset className={`${styles.picker} ${error ? styles.pickerInvalid : ''}`}>
+      <legend className={styles.pickerLegend}>Avatar</legend>
+      <p id="avatar-hint" className={styles.pickerHint}>
+        Shown beside your name. Pick an icon, or keep your initial.
+      </p>
+      <div className={styles.pickerGrid}>
+        {AVATAR_CHOICES.map((choice) => (
+          <label key={choice.key || 'initial'} className={styles.choice}>
+            <input
+              type="radio"
+              name="avatarIcon"
+              value={choice.key}
+              checked={value === choice.key}
+              onChange={onChange}
+              onBlur={onBlur}
+              aria-describedby={error ? 'avatar-hint avatar-error' : 'avatar-hint'}
+              className={styles.choiceInput}
+            />
+            <span className={styles.seal} aria-hidden="true">
+              {choice.key ? (
+                <AvatarIcon icon={choice.key} size={28} />
+              ) : (
+                <span className={styles.initial}>{username.charAt(0).toUpperCase()}</span>
+              )}
+            </span>
+            <span className="visually-hidden">{choice.label}</span>
+          </label>
+        ))}
+      </div>
+      {error && (
+        <p id="avatar-error" className={styles.pickerError} role="alert">
+          {error}
+        </p>
+      )}
+    </fieldset>
+  );
 }
 
 function ProfileForm({ profile }) {
   const { user, updateUser } = useAuth();
   const { showToast } = useToast();
   const { values, formError, submitting, fieldProps, handleSubmit } = useValidatedForm({
-    initialValues: { bio: profile.bio ?? '', avatarUrl: profile.avatarUrl ?? '' },
+    initialValues: { bio: profile.bio ?? '', avatarIcon: profile.avatarIcon ?? '' },
     schema: profileFormSchema,
     fieldSchemas: profileFormSchema.shape,
     stayOnPage: true,
     onSubmit: async (data) => {
       await apiRequest('/api/me', { method: 'PATCH', body: data });
-      updateUser({ avatarUrl: data.avatarUrl });
+      updateUser({ avatarIcon: data.avatarIcon });
       showToast('Profile saved.');
     },
   });
 
-  // Preview only a URL that would be accepted, so a half-typed address isn't requested.
-  const previewUrl = profileFormSchema.shape.avatarUrl.safeParse(values.avatarUrl);
+  const avatar = fieldProps('avatarIcon');
   const bioLength = [...values.bio.trim()].length;
 
   return (
@@ -68,24 +112,13 @@ function ProfileForm({ profile }) {
       <p className={`${styles.counter} ${bioLength > MAX_BIO_LENGTH ? styles.over : ''}`}>
         {bioLength} / {MAX_BIO_LENGTH} <span className="visually-hidden">characters used</span>
       </p>
-      <div className={styles.avatarRow}>
-        <Avatar
-          user={{
-            username: user.username,
-            avatarUrl: previewUrl.success ? previewUrl.data : null,
-          }}
-          size={64}
-        />
-        <Field
-          type="url"
-          label="Avatar image URL"
-          hint="An https:// link to a square image. Leave it empty to show your initial."
-          inputMode="url"
-          autoComplete="off"
-          className={styles.avatarField}
-          {...fieldProps('avatarUrl')}
-        />
-      </div>
+      <AvatarPicker
+        username={user.username}
+        value={values.avatarIcon}
+        onChange={avatar.onChange}
+        onBlur={avatar.onBlur}
+        error={avatar.error}
+      />
       <Button type="submit" busy={submitting} busyLabel="Saving" className={styles.submit}>
         Save profile
       </Button>

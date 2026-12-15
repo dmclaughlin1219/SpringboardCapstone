@@ -51,7 +51,7 @@ describe('PUT /api/games/[slug]/editorial', () => {
       score: 4.5,
       headline: 'Death is just the beginning',
       body: 'Superb.',
-      author: { username: 'wayfinder', avatarUrl: null },
+      author: { username: 'wayfinder', avatarIcon: null },
     });
 
     const game = await callApi(gameHandler, { query: { slug: 'hades' } });

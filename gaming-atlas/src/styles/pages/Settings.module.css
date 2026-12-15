@@ -91,15 +91,83 @@
   color: var(--color-accent-text);
 }
 
-.avatarRow {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-4);
+.picker {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-.avatarField {
-  min-width: 0;
+.pickerLegend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.pickerHint {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.pickerGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.choiceInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.choiceInput:focus-visible {
+  outline: none;
+}
+
+.seal {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--color-rule);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-emblem);
+}
+
+.choiceInput:focus-visible + .seal {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.choiceInput:checked + .seal {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.initial {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 650;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.pickerError {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent-text);
 }
 
 .submit {

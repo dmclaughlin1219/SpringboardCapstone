@@ -43,7 +43,14 @@ export function useValidatedForm({
 
   function focusFirst(form, fields) {
     const first = Object.keys(initialValues).find((name) => fields[name]);
-    if (first) form.elements.namedItem(first)?.focus();
+    if (!first) return;
+    const item = form.elements.namedItem(first);
+    // A radio group comes back as a list. Focus the chosen one, or the first option.
+    const target =
+      typeof RadioNodeList !== 'undefined' && item instanceof RadioNodeList
+        ? ([...item].find((el) => el.checked) ?? item[0])
+        : item;
+    target?.focus();
   }
 
   async function handleSubmit(event) {

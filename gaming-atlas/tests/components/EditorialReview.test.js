@@ -13,7 +13,7 @@ const log = {
   body: 'Every run moves the story forward.',
   publishedAt: '2026-12-01T12:00:00.000Z',
   updatedAt: '2026-12-03T12:00:00.000Z',
-  author: { username: 'wayfinder', avatarUrl: null },
+  author: { username: 'wayfinder', avatarIcon: null },
 };
 
 const renderLog = (editorial, user, onSaved = vi.fn()) =>

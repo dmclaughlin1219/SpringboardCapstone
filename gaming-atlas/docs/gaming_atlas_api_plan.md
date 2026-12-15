@@ -63,7 +63,7 @@ A rough draft of the pages, API routes, and expected responses for Gaming Atlas.
 | `/profile` | `pages/profile.js` | **login required** | Redirects to `/u/[your username]`. Redirects to `/login` when logged out. |
 | `/u/[username]` | `pages/u/[username].js` | everyone | Public profile organized around the game library, plus their reviews. `404` if not found. |
 | `/users` | `pages/users/index.js` | **login required** | All users, sortable by review count. |
-| `/settings` | `pages/settings.js` | **login required** | Bio, avatar URL, platforms I play on. |
+| `/settings` | `pages/settings.js` | **login required** | Bio, avatar icon, platforms I play on. |
 
 ---
 
@@ -239,8 +239,8 @@ A rough draft of the pages, API routes, and expected responses for Gaming Atlas.
 
 **API Endpoint = PATCH => "/api/me" => Result**
 
-* A successful response will respond with **200** that the profile (bio, avatar URL) was updated
-* `avatarUrl` must be an `https://` URL of at most 500 characters, or `null` to remove it. Avatars are shown with a plain `<img>` tag, because Next's image component only loads images from hosts listed in the config
+* A successful response will respond with **200** that the profile (bio, avatar icon) was updated
+* `avatarIcon` is one of `compass`, `map`, `spyglass`, `ships-wheel`, `crossbow`, `bow`, `sword`, `shield`, `anchor`, `lantern`, `key`, `potion`, or `null` to show the member's initial. Members pick from that set; the API does not accept an image URL
 * A response may respond with **401** IF NOT Logged In, or **400** IF a User input error occurred
 
 **API Endpoint = PUT => "/api/me/platforms" => Result**

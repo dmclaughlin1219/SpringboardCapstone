@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
+import Avatar from '@/components/Avatar/Avatar';
 import Button from '@/components/Button/Button';
 import { AtlasMark, CloseIcon, MenuIcon, SearchIcon } from '@/components/Icons/Icons';
 import Skeleton from '@/components/Skeleton/Skeleton';
@@ -47,7 +48,7 @@ export default function Header() {
     <header className={styles.header}>
       <div className={styles.bar}>
         <Link href="/" className={styles.brand}>
-          <AtlasMark size={22} className={styles.mark} />
+          <AtlasMark size={30} className={styles.mark} />
           <span>Gaming Atlas</span>
         </Link>
 
@@ -110,9 +111,7 @@ export default function Header() {
                   className={styles.profileLink}
                   aria-current={router.asPath === `/u/${user.username}` ? 'page' : undefined}
                 >
-                  <span className={styles.initial} aria-hidden="true">
-                    {user.username.charAt(0).toUpperCase()}
-                  </span>
+                  <Avatar user={user} size={28} />
                   <span>{user.username}</span>
                 </Link>
                 <Link

@@ -40,7 +40,7 @@ function excerpt(id, title, username) {
     platform: { id: 130, name: 'Nintendo Switch', slug: 'switch' },
     createdAt: '2026-12-10T12:00:00.000Z',
     game: { id: id + 100, slug: title.toLowerCase(), title, coverImageId: null },
-    user: { username, avatarUrl: null },
+    user: { username, avatarIcon: null },
   };
 }
 
@@ -108,7 +108,7 @@ describe('Game page', () => {
         body: 'Worth every escape.',
         publishedAt: '2026-12-01T12:00:00.000Z',
         updatedAt: '2026-12-01T12:00:00.000Z',
-        author: { username: 'atlaseditor', avatarUrl: null },
+        author: { username: 'atlaseditor', avatarIcon: null },
       },
     });
     expect(screen.getByRole('link', { name: 'Wayfinder score 4.0 out of 5' })).toHaveAttribute(
@@ -146,7 +146,7 @@ describe('Profile page', () => {
     username: 'marisol_plays',
     role: 'editor',
     bio: 'Mostly metroidvanias.',
-    avatarUrl: null,
+    avatarIcon: null,
     memberSince: '2026-03-04T12:00:00.000Z',
     listCounts: { played: 1, playing: 0, wantToPlay: 0, total: 1 },
     reviewCount: 6,
@@ -232,7 +232,7 @@ describe('Members directory', () => {
   const member = (username, role = 'user') => ({
     username,
     role,
-    avatarUrl: null,
+    avatarIcon: null,
     memberSince: '2026-01-15T12:00:00.000Z',
     reviewCount: 1200,
     libraryCount: 3,

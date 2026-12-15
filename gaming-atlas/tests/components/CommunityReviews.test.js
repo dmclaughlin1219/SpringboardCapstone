@@ -17,7 +17,7 @@ function review(id, overrides = {}) {
     rating: 4,
     body: `Review number ${id}.`,
     platform: { id: 130, name: 'Nintendo Switch', slug: 'switch' },
-    user: { username: `player${id}`, avatarUrl: null },
+    user: { username: `player${id}`, avatarIcon: null },
     createdAt: '2026-12-01T12:00:00.000Z',
     updatedAt: '2026-12-01T12:00:00.000Z',
     ...overrides,
@@ -159,7 +159,7 @@ describe('CommunityReviews', () => {
     renderReviews(page([review(1)]));
 
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Sort' }), 'highest');
-    expect(await screen.findByText("The reviews didn't load.")).toBeInTheDocument();
+    expect(await screen.findByText('The reviews didn’t load.')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByText('Review number 5.')).toBeInTheDocument();
   });
