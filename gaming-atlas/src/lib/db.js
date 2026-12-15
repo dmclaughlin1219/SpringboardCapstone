@@ -13,8 +13,10 @@ function createPool() {
 
   const pool = new Pool({
     connectionString,
-    // Render's managed Postgres expects SSL; the local Docker database doesn't use it.
-    ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+    // Render's managed Postgres expects SSL. Elsewhere the connection string decides:
+    // the local Docker URL has no SSL, and a URL ending in ?sslmode=require (Render's
+    // external URL, used when running scripts from a laptop) turns it on.
+    ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : undefined,
     max: 10,
   });
 

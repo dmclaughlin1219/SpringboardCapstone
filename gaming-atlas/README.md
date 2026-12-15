@@ -38,7 +38,14 @@ You need [Node.js](https://nodejs.org/) 20.9 or newer and [Docker Desktop](https
 
    The container listens on host port **5433** so it can't collide with a Postgres server already installed on your machine.
 
-4. Start the app:
+4. Create the tables in both databases:
+
+   ```bash
+   npm run db:migrate
+   npm run db:migrate:test
+   ```
+
+5. Start the app:
 
    ```bash
    npm run dev
@@ -60,23 +67,38 @@ All secrets stay on the server. None are exposed to the browser.
 
 ## Scripts
 
-| Command                 | What it does                     |
-| ----------------------- | -------------------------------- |
-| `npm run dev`           | Start the development server     |
-| `npm run build`         | Production build                 |
-| `npm start`             | Serve the production build       |
-| `npm run lint`          | ESLint                           |
-| `npm run format`        | Format the code with Prettier    |
-| `npm test`              | Run all tests once               |
-| `npm run test:watch`    | Re-run tests as files change     |
-| `npm run test:coverage` | Run tests with a coverage report |
+| Command                   | What it does                                                                                             |
+| ------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `npm run dev`             | Start the development server                                                                             |
+| `npm run build`           | Production build                                                                                         |
+| `npm start`               | Serve the production build                                                                               |
+| `npm run lint`            | ESLint                                                                                                   |
+| `npm run format`          | Format the code with Prettier                                                                            |
+| `npm test`                | Run all tests once                                                                                       |
+| `npm run test:watch`      | Re-run tests as files change                                                                             |
+| `npm run test:coverage`   | Run tests with a coverage report                                                                         |
+| `npm run db:migrate`      | Apply pending migrations to `DATABASE_URL`                                                               |
+| `npm run db:migrate:test` | Apply pending migrations to `TEST_DATABASE_URL`                                                          |
+| `npm run db:reset`        | Delete everything in the local dev database and rebuild it (refuses to run against a non-local database) |
+
+## Database
+
+The schema lives in numbered SQL files in `db/migrations/` (`001_init.sql`, ...). `npm run db:migrate` applies any file that hasn't run yet and records it in a `schema_migrations` table. Each file runs in its own transaction, so a failing migration leaves the database unchanged. Running it again when nothing is pending does nothing.
+
+`docs/gaming_atlas_schema.sql` is the same schema in one readable file, and `docs/gaming_atlas_erd.html` is the entity-relationship diagram.
+
+Scripts read `.env`, but a variable set in the shell wins. That lets you migrate another database without editing `.env`:
+
+```bash
+DATABASE_URL="postgres://..." npm run db:migrate
+```
 
 ## Testing
 
 Tests live in `tests/`:
 
 - `tests/unit` covers individual functions, such as the API error handler and the color-contrast check that keeps every text color at WCAG AA.
-- `tests/integration` calls API route handlers directly against `gaming_atlas_test`. The test setup refuses to run without `TEST_DATABASE_URL`, so tests can never touch development data.
+- `tests/integration` runs against `gaming_atlas_test`. Each test run rebuilds that database from the migrations, and every test starts with empty tables. These tests cover the database rules (one review per user per game, a review's platform must be one the game shipped on, auto-adding a reviewed game to Played, the stats view) and call API route handlers directly. The test setup refuses to run unless `TEST_DATABASE_URL` points at a database on your own machine.
 
 The database container must be running for integration tests (`docker compose up -d`).
 

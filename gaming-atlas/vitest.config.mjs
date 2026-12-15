@@ -37,6 +37,9 @@ export default defineConfig({
           name: 'integration',
           environment: 'node',
           include: ['tests/integration/**/*.test.js'],
+          // Once per run: rebuild the test database from the migrations.
+          globalSetup: ['tests/setup/integrationGlobal.js'],
+          // Before each test file: point the app's database pool at the test database.
           setupFiles: ['tests/setup/integration.js'],
           // Integration tests share one database, so test files run one at a time.
           fileParallelism: false,
