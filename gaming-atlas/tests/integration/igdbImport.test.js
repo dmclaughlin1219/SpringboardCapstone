@@ -62,7 +62,7 @@ describe('saveGames', () => {
       publisher: 'Supergiant Games',
       cover_image_id: 'cob9kr',
     });
-    expect(game.release_date.toISOString().slice(0, 10)).toBe('2020-09-17');
+    expect(game.release_date).toBe('2020-09-17');
     expect(await slugsFor('genres', game.id)).toEqual(['indie', 'role-playing-rpg']);
     expect(await slugsFor('platforms', game.id)).toEqual(['ps4', 'win']);
 

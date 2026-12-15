@@ -268,16 +268,22 @@ COMMIT;
 -- Query notes (used by the API; parameters shown as $1, $2 ...)
 -- =====================================================================
 --
--- Title search (full-text, ranked), with a prefix fallback for partial words.
--- $1 is the raw search text. $2 is the same text with LIKE's special
--- characters escaped in application code first (\ becomes \\, % becomes \%,
--- _ becomes \_), so a user typing "100%" searches for a literal percent sign
--- instead of a wildcard:
---   SELECT g.*, ts_rank(g.search_vector, websearch_to_tsquery('english', $1)) AS rank
+-- Title search (full-text, ranked), where the last word may be partial.
+-- $1 is the raw search text.
+-- $2 is a tsquery built in application code from the letters and digits of
+-- $1: every word must match and the last is a prefix ("legend zel" becomes
+-- 'legend & zel:*'), so "zel" finds "The Legend of Zelda".
+-- $3 is $1 with LIKE's special characters escaped (\ becomes \\, % becomes
+-- \%, _ becomes \_), so "100%" means a literal percent sign. The LIKE catches
+-- titles that full-text search splits oddly ("1080° Snowboarding").
+--   SELECT g.*
 --   FROM games g
---   WHERE g.search_vector @@ websearch_to_tsquery('english', $1)
---      OR lower(g.title) LIKE lower($2) || '%' ESCAPE '\'
---   ORDER BY rank DESC, g.title;
+--   WHERE g.search_vector @@ to_tsquery('english', $2)
+--      OR lower(g.title) LIKE lower($3) || '%' ESCAPE '\'
+--   ORDER BY lower(g.title) = lower($1) DESC,                    -- exact title first
+--            lower(g.title) LIKE lower($3) || '%' ESCAPE '\' DESC, -- then title starts with it
+--            ts_rank(g.search_vector, to_tsquery('english', $2)) DESC,
+--            g.title;
 --
 -- Platform-aware review sort ("Most relevant to you"):
 --   Reviews from platforms the viewer plays on come first, then the rest by newest.

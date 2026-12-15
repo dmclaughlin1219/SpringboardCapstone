@@ -18,13 +18,27 @@ export async function createUser({ username, email, role = 'user', bio = null } 
   return rows[0];
 }
 
-export async function createGame({ title, slug } = {}) {
+export async function createGame({ title, slug, releaseDate = null, coverImageId = null } = {}) {
   const n = next();
-  const { rows } = await query(`INSERT INTO games (title, slug) VALUES ($1, $2) RETURNING *`, [
-    title ?? `Test Game ${n}`,
-    slug ?? `test-game-${n}`,
+  const { rows } = await query(
+    `INSERT INTO games (title, slug, release_date, cover_image_id)
+     VALUES ($1, $2, $3, $4) RETURNING *`,
+    [title ?? `Test Game ${n}`, slug ?? `test-game-${n}`, releaseDate, coverImageId],
+  );
+  return rows[0];
+}
+
+export async function createGenre({ name, slug } = {}) {
+  const n = next();
+  const { rows } = await query(`INSERT INTO genres (name, slug) VALUES ($1, $2) RETURNING *`, [
+    name ?? `Genre ${n}`,
+    slug ?? `genre-${n}`,
   ]);
   return rows[0];
+}
+
+export async function addGameToGenre(gameId, genreId) {
+  await query('INSERT INTO game_genres (game_id, genre_id) VALUES ($1, $2)', [gameId, genreId]);
 }
 
 export async function createPlatform({ name, slug, family = 'Other' } = {}) {

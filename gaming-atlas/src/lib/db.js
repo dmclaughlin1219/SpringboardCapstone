@@ -5,6 +5,11 @@ import { Pool, types } from 'pg';
 // as numbers is safe and keeps API responses free of "42"-style string ids.
 types.setTypeParser(20, (value) => parseInt(value, 10));
 
+// Postgres DATE (type id 1082) would become a JavaScript Date at local midnight, which can
+// show up as the previous day once converted to UTC for JSON. A release date is a calendar
+// day, so it stays the plain "2020-09-17" string Postgres sends.
+types.setTypeParser(1082, (value) => value);
+
 function createPool() {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
