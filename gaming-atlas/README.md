@@ -14,6 +14,8 @@ A place to chart the games you've played. Rate games from 1 to 5, write reviews,
 - **Vitest**, React Testing Library, and node-mocks-http for tests
 - **Docker Compose** for the local database
 
+I opted to use a PostgreSQL server instead of MongoDB because it matched the needs of the project better. Throughout the course both were taught, and I was told either was an option, so I chose the one that fit my project more.
+
 ## Local setup
 
 You need [Node.js](https://nodejs.org/) 20.9 or newer and [Docker Desktop](https://www.docker.com/products/docker-desktop/).
@@ -45,7 +47,11 @@ You need [Node.js](https://nodejs.org/) 20.9 or newer and [Docker Desktop](https
    npm run db:migrate:test
    ```
 
-5. Import game data from IGDB. This needs `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET` in `.env` (see [Game data](#game-data) for how to get them):
+5. Attach IGDB credentials, then import the games. IGDB signs in through Twitch. Add these to `.env` so `npm run db:import` can load the catalog the site's API serves (the same steps are under [Attaching IGDB credentials](#attaching-igdb-credentials)):
+
+   - Turn on two-factor authentication for a Twitch account.
+   - Register an application in the [Twitch Developer Console](https://dev.twitch.tv/console). Use any OAuth redirect URL, such as `http://localhost`, and choose the Confidential client type.
+   - Copy the Client ID and a new Client Secret into `.env` as `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET`.
 
    ```bash
    npm run db:import
@@ -57,7 +63,7 @@ You need [Node.js](https://nodejs.org/) 20.9 or newer and [Docker Desktop](https
    npm run db:seed
    ```
 
-7. Optional: load demo content so the site has reviews to show (see [Demo content](#demo-content)):
+7. Load mock users so a reviewer can see profiles, reviews, and lists. Run this after the game import (see [Mock users](#mock-users)):
 
    ```bash
    npm run db:seed:demo
@@ -73,13 +79,13 @@ You need [Node.js](https://nodejs.org/) 20.9 or newer and [Docker Desktop](https
 
 ## Environment variables
 
-| Variable                                                | Used by       | Purpose                                                  |
-| ------------------------------------------------------- | ------------- | -------------------------------------------------------- |
-| `DATABASE_URL`                                          | app, scripts  | Postgres connection string                               |
-| `TEST_DATABASE_URL`                                     | tests         | Separate database the test suite resets                  |
-| `JWT_SECRET`                                            | app           | Signs session tokens; a long random string               |
-| `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`              | import script | IGDB API credentials (IGDB authenticates through Twitch) |
-| `ADMIN_*`, `EDITOR_*` (`USERNAME`, `EMAIL`, `PASSWORD`) | seed script   | The admin and editor accounts created by the seed script |
+| Variable                                                | Used by       | Purpose                                                                         |
+| ------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                          | app, scripts  | Postgres connection string                                                      |
+| `TEST_DATABASE_URL`                                     | tests         | Separate database the test suite resets                                         |
+| `JWT_SECRET`                                            | app           | Signs session tokens; a long random string                                      |
+| `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`              | import script | IGDB credentials. See [Attaching IGDB credentials](#attaching-igdb-credentials) |
+| `ADMIN_*`, `EDITOR_*` (`USERNAME`, `EMAIL`, `PASSWORD`) | seed script   | The admin and editor accounts created by the seed script                        |
 
 All secrets stay on the server. None are exposed to the browser.
 
@@ -100,11 +106,11 @@ All secrets stay on the server. None are exposed to the browser.
 | `npm run db:reset`        | Delete everything in the local dev database and rebuild it (refuses to run against a non-local database) |
 | `npm run db:import`       | Import the 1,500 most-rated games from IGDB into `DATABASE_URL` (add `-- --limit=200` for fewer)         |
 | `npm run db:seed`         | Create or update the admin and editor accounts from `.env` in `DATABASE_URL`                             |
-| `npm run db:seed:demo`    | Add or refresh demo accounts, reviews, and lists (`-- --remove` deletes them)                            |
+| `npm run db:seed:demo`    | Load mock users, reviews, and lists for a reviewer (`-- --remove` deletes them)                          |
 
-## Demo content
+## Mock users
 
-A fresh install has games but no reviews, which makes ratings, sorting, and profiles hard to evaluate. `npm run db:seed:demo` loads a small, clearly labeled demo community from `db/seeds/demo.json`. It never runs automatically.
+For a reviewer: after `npm run db:import`, run `npm run db:seed:demo`. A fresh install has games but no reviews, which makes ratings, sorting, and profiles hard to evaluate. That command loads a small, clearly labeled demo community from `db/seeds/demo.json`. It never runs automatically.
 
 - **12 demo accounts**, each with a bio and the platforms they play on. Nobody can log in to them: their emails use the reserved `.invalid` domain, and the stored password value isn't a real hash, so no password matches it.
 - **About 105 reviews** of well-known games: 47 with written text and the rest rating-only. Every platform on a review is one the game was actually released on. Review dates are spread over the past few months.
@@ -160,7 +166,9 @@ Running it again is safe. Games are matched on their IGDB id and updated in plac
 
 IGDB has its own console families (PlayStation, Xbox, Nintendo, ...). The import adds PC (Windows, Mac, Linux, DOS) and Mobile (iOS, Android, Windows Phone) and puts everything else in Other.
 
-**Getting credentials.** IGDB signs in through Twitch:
+### Attaching IGDB credentials
+
+IGDB signs in through Twitch. These are the values `npm run db:import` reads from `.env`:
 
 1. Turn on two-factor authentication for a Twitch account.
 2. Register an application in the [Twitch Developer Console](https://dev.twitch.tv/console). Use any OAuth redirect URL, such as `http://localhost`, and choose the Confidential client type.
