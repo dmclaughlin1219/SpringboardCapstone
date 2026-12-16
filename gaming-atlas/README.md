@@ -1,20 +1,68 @@
 # Gaming Atlas
 
-A place to chart the games you've played. Rate games from 1 to 5, write reviews, and keep three lists: **Played**, **Playing**, and **Want to Play**. Community reviews can be sorted so that reviews from people on your own platforms come first.
+I built Gaming Atlas as a place to chart the games I have played. You rate a game from 1 to 5, write a review if you want, and keep three lists: **Played**, **Playing**, and **Want to Play**. Community reviews can be sorted so that reviews from people on your own platforms come first.
 
-> **Status:** under active development. The project foundation, database schema, IGDB game import, account API (register, log in, log out), games API (browse, search, filter, sort, game details), library, profile, and settings API, reviews API, editorial reviews API, and demo content are in place, along with the design system, site layout, log-in and sign-up pages, home page, browse and search page, game pages with ratings, reviews, and the Wayfinder’s Log editorial review, library, public profiles, members directory, and settings. Features are being added in stages; this README grows with them.
+The live site is [https://gaming-atlas.onrender.com/](https://gaming-atlas.onrender.com/). The code for this hand-in is on the `dev` branch. The pull request into `main` is left open on purpose.
+
+## Screenshots
+
+The home page, with the catalog size, a search box, and the highest-rated games.
+
+![Gaming Atlas home page, showing the highest-rated games](docs/screenshots/home.png)
+
+Browse keeps the search in the URL, so a results page can be shared.
+
+![Browse results for a search for Zelda, with platform and genre filters](docs/screenshots/browse.png)
+
+A game page shows the cover, the platforms it shipped on, the member rating, and the reviews.
+
+![The Hades game page, with a 4.8 member rating and the rating histogram](docs/screenshots/game.png)
+
+## Features
+
+- Search and browse about 1,500 games, filter by platform and genre, and sort by match, rating, title, or release date.
+- Open a game for its description, developer, publisher, release date, platforms, genres, average rating, and star histogram.
+- Create an account, log in with email, and log out. The email is never shown publicly.
+- Add a game to Played, Playing, or Want to Play, and move it between those lists. A game sits on only one list at a time.
+- Rate a game from 1 to 5 and optionally write a review. The platform on a review has to be one the game was released on. Reviewing a game that is on none of your lists adds it to Played.
+- Sort a game's reviews by newest, highest, lowest, or the platforms you play on.
+- View a public profile organized around that member's library and reviews.
+- Browse the member directory once you are logged in, sorted by username, review count, or newest.
+- Set a bio, pick an avatar icon, and choose the platforms you play on.
+- Editors (shown on the site as Wayfinders) and admins can write the Wayfinder's Log, the site's own editorial review. Only an admin can remove one, and an admin can delete any member review.
 
 ## Tech stack
 
-- **Next.js 16 (Pages Router)** for pages and the REST API (API routes replace a separate Express server)
+- **Next.js 16 (Pages Router)** for pages and the REST API
 - **React 19**
 - **PostgreSQL 16** with hand-written, parameterized SQL through `pg` (no ORM)
 - **zod** for request validation
 - **CSS Modules** and CSS custom properties (no CSS framework, no component library)
 - **Vitest**, React Testing Library, and node-mocks-http for tests
 - **Docker Compose** for the local database
+- **Render** for the hosted site and its Postgres database
 
-I opted to use a PostgreSQL server instead of MongoDB because it matched the needs of the project better. Throughout the course both were taught, and I was told either was an option, so I chose the one that fit my project more.
+## Technology decisions
+
+I opted to use a PostgreSQL server instead of MongoDB because it matched the needs of the project better. Throughout the course both were taught, and I was told either was an option, so I chose the one that fit my project more. My mentor approved that choice.
+
+Gaming Atlas's data is inherently relational. Users, games, reviews, genres, platforms, and lists are connected many-to-many. The "one review per user per game" and "valid platform per game" rules are enforced with constraints, and the average-rating stats are computed by SQL joins and a view.
+
+Next.js API routes replace a separate Express server. The same app renders the pages and serves the JSON API, so I did not run a second Node process.
+
+## Architecture
+
+A page loads its data on the server. `getServerSideProps` checks the session when the page is private, then calls the query functions in `src/lib/queries/`. Those functions send parameterized SQL through the shared `pg` pool in `src/lib/db.js`.
+
+The browser calls `/api/...` for anything the member does after the page is open: logging in, moving a game between lists, posting a review. Each route is wrapped by `apiHandler`, which checks the HTTP method, reads the JSON body, and turns a failure into the error shape in [docs/api.md](docs/api.md). Logged-in routes use `requireUser` or `requireRole`. zod checks the input before it reaches SQL.
+
+```text
+Browser
+  ├─ page request → getServerSideProps → src/lib/queries → PostgreSQL
+  └─ fetch /api  → apiHandler → auth + zod → src/lib/queries → PostgreSQL
+```
+
+Protected pages (`/library`, `/profile`, `/settings`, `/users`) redirect to `/login?next=<path>`. The API routes for those same actions return 401 instead of redirecting. The React side keeps the signed-in user in `AuthContext` and the signed-in member's lists in `LibraryContext`, so a list change shows up everywhere without waiting for a full reload.
 
 ## Local setup
 
@@ -26,7 +74,7 @@ You need [Node.js](https://nodejs.org/) 20.9 or newer and [Docker Desktop](https
    npm install
    ```
 
-2. Create your environment file and fill in `JWT_SECRET` (the file explains how to generate one):
+2. Create your environment file and fill in `JWT_SECRET` (at least 32 characters; the file explains how to generate one):
 
    ```bash
    cp .env.example .env
@@ -83,11 +131,12 @@ You need [Node.js](https://nodejs.org/) 20.9 or newer and [Docker Desktop](https
 | ------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------- |
 | `DATABASE_URL`                                          | app, scripts  | Postgres connection string                                                      |
 | `TEST_DATABASE_URL`                                     | tests         | Separate database the test suite resets                                         |
-| `JWT_SECRET`                                            | app           | Signs session tokens; a long random string                                      |
+| `JWT_SECRET`                                            | app           | Signs session tokens. At least 32 characters                                    |
+| `NODE_ENV`                                              | app           | `production` on Render. That turns on SSL to Postgres and the `Secure` cookie   |
 | `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`              | import script | IGDB credentials. See [Attaching IGDB credentials](#attaching-igdb-credentials) |
 | `ADMIN_*`, `EDITOR_*` (`USERNAME`, `EMAIL`, `PASSWORD`) | seed script   | The admin and editor accounts created by the seed script                        |
 
-All secrets stay on the server. None are exposed to the browser.
+All secrets stay on the server. None are exposed to the browser. The Twitch keys and the staff-account values stay in the local `.env`. They are not set on the Render web service, because the running site does not call IGDB and does not create the staff accounts itself.
 
 ## Scripts
 
@@ -138,13 +187,38 @@ There are three roles. `user` is everyone who registers. `editor` (shown on the 
 
 The schema lives in numbered SQL files in `db/migrations/` (`001_init.sql`, ...). `npm run db:migrate` applies any file that hasn't run yet and records it in a `schema_migrations` table. Each file runs in its own transaction, so a failing migration leaves the database unchanged. Running it again when nothing is pending does nothing.
 
-`docs/gaming_atlas_schema.sql` is the same schema in one readable file, and `docs/gaming_atlas_erd.html` is the entity-relationship diagram.
+`docs/gaming_atlas_schema.sql` is the same schema in one readable file, and `docs/gaming_atlas_erd.html` is the entity-relationship diagram drawn out. The relationships look like this:
+
+```mermaid
+erDiagram
+  users ||--o{ reviews : writes
+  users ||--o{ game_list_entries : lists
+  users ||--o{ user_platforms : plays
+  users ||--o{ editorial_reviews : authors
+  games ||--o{ reviews : receives
+  games ||--o| editorial_reviews : "Wayfinder's Log"
+  games ||--o{ game_list_entries : "listed on"
+  games ||--o{ game_genres : tagged
+  games ||--o{ game_platforms : "released on"
+  genres ||--o{ game_genres : labels
+  platforms ||--o{ game_platforms : "ships on"
+  platforms ||--o{ user_platforms : selected
+  platforms ||--o{ reviews : "played on"
+```
+
+A member has at most one review per game, and that review's platform has to appear on `game_platforms` for the same game. A game is on at most one of a member's three lists. `game_stats` is a view: it averages the ratings, counts each star, and carries the editorial score. I did not store those numbers on the game row, so they cannot drift from the reviews.
 
 Scripts read `.env`, but a variable set in the shell wins. That lets you migrate another database without editing `.env`:
 
 ```bash
 DATABASE_URL="postgres://..." npm run db:migrate
 ```
+
+## API
+
+The short version: session routes under `/api/auth`, the catalog under `/api/games`, `/api/genres`, and `/api/platforms`, reviews under `/api/games/[slug]/reviews` and `/api/reviews/[id]`, the library under `/api/library`, public profiles under `/api/users`, and the signed-in member's own settings under `/api/me`. `GET /api/health` checks the database.
+
+The full list of methods, bodies, and status codes is in [docs/api.md](docs/api.md).
 
 ## Testing
 
@@ -175,3 +249,66 @@ IGDB signs in through Twitch. These are the values `npm run db:import` reads fro
 3. Copy the Client ID and a new Client Secret into `.env` as `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET`.
 
 The import script waits at least 250 ms between requests to stay under IGDB's limit of 4 requests per second, and backs off and retries if IGDB still answers "too many requests".
+
+## Deployment
+
+I host the site on Render as a web service and a PostgreSQL database in the same region. The service is connected to this repository's `dev` branch, because that is the branch that contains the app. Render's root directory is `gaming-atlas`.
+
+| Setting        | Value                          |
+| -------------- | ------------------------------ |
+| Branch         | `dev`                          |
+| Root directory | `gaming-atlas`                 |
+| Node           | 20.9 or newer                  |
+| Build          | `npm install && npm run build` |
+| Start          | `npm start`                    |
+| Health check   | `/api/health`                  |
+
+Environment variables on the web service:
+
+- `DATABASE_URL` is the database's **Internal** Database URL.
+- `JWT_SECRET` is a long random string, at least 32 characters, different from the one in the local `.env`.
+- `NODE_ENV` is `production`. That turns on SSL to Postgres and the `Secure` session cookie.
+
+`TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, and the `ADMIN_*` / `EDITOR_*` values stay on my computer. The hosted app does not use them.
+
+Render's free web service has no shell, so I load the hosted database from my own machine. I copy the **External** Database URL (it ends in `sslmode=require`) and, in PowerShell from the `gaming-atlas` folder, I point one terminal at it. `NODE_ENV=production` is required here too, or Render rejects the connection with "SSL/TLS required".
+
+```powershell
+$env:DATABASE_URL = 'postgres://...external...'
+$env:NODE_ENV = 'production'
+npm run db:migrate
+npm run db:import
+npm run db:seed
+npm run db:seed:demo
+Remove-Item Env:DATABASE_URL
+Remove-Item Env:NODE_ENV
+```
+
+The first line of each command must print a `render.com` host. `localhost` means the command hit the Docker database instead. After a successful import, refreshing the site is enough. I only redeploy when the service's own environment variables change.
+
+On bash the same idea is `DATABASE_URL="postgres://..." NODE_ENV=production npm run db:migrate`, and the same prefix on the other three commands.
+
+### Rebuilding the hosted database
+
+Render's free Postgres expires after a limited time (30 days on the current free plan), and the free web service goes to sleep when nobody is visiting. The first request after a sleep can take about a minute. I created the database close to submission so it would still be up while the project is graded. If it expires, this is how I rebuild it:
+
+1. Create a new Render Postgres database in the same region as the web service.
+2. Set the web service's `DATABASE_URL` to the new **Internal** Database URL and redeploy.
+3. From `gaming-atlas` on my computer, run migrate, import, seed, and seed:demo against the new **External** URL, with `NODE_ENV=production`, as shown above.
+4. Open `https://<service>.onrender.com/api/health` and confirm `{ "status": "ok" }`. Then register, find a game, add it to a list, review it, and open the profile.
+
+`npm run db:reset` refuses to run against a remote database, so a rebuild is migrate plus import plus seed, not a reset.
+
+## Known limitations
+
+- The failed-login limit is stored in memory. A restart, or the free service waking from sleep, clears it.
+- The mock accounts cannot log in. They exist so a reviewer can see reviews and profiles. Signing in means creating your own account, or using the admin and editor accounts from `.env`.
+- The catalog is the 1,500-game import, not every game IGDB knows. New games appear only after I run the import again.
+- A member can have one review per game, and a game can be on only one of that member's lists.
+- The member directory is only available after you log in.
+- Avatars are a fixed set of icons, or the member's initial. There is no photo upload.
+- On the free Render plan the site sleeps when idle, and the database expires, so a grader who waits too long will need the rebuild steps above.
+
+## Future work
+
+If I kept going I would add votes on reviews, following other members, custom lists beyond the three I have, an activity feed, and play-time tracking. I would also look at importing a library from Steam, an admin screen for adding a game by hand, and a light/dark switch. The site already follows the operating system's color scheme, and I left a manual switch out of this version.
