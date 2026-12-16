@@ -1,0 +1,169 @@
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--page-gutter) 0;
+}
+
+.header {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.title {
+  font-size: clamp(var(--text-2xl), 5vw, var(--text-3xl));
+  font-variation-settings:
+    'opsz' 72,
+    'SOFT' 50;
+  letter-spacing: -0.015em;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* The three lists stack on small screens and sit side by side on wide ones, so moving a
+   game from one to another is something you can watch happen. */
+.lists {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.list {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.listTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 3px solid currentColor;
+  font-size: var(--text-xl);
+  font-variation-settings: 'opsz' 36;
+  scroll-margin-top: var(--space-5);
+}
+
+.listTitle:focus {
+  outline: none;
+}
+
+.listTitle:focus-visible {
+  outline: 2px solid var(--color-focus);
+}
+
+.played .listTitle {
+  color: var(--color-played-text);
+}
+
+.playing .listTitle {
+  color: var(--color-playing-text);
+}
+
+.want_to_play .listTitle {
+  color: var(--color-want-text);
+}
+
+.played .listIcon {
+  color: var(--color-played);
+}
+
+.playing .listIcon {
+  color: var(--color-playing);
+}
+
+.want_to_play .listIcon {
+  color: var(--color-want);
+}
+
+.listCount {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.listEmpty {
+  padding: var(--space-4);
+  border: 1px dashed var(--color-rule);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.entries {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A library entry is a row, not a card: small cover, title, when it was added, your
+   rating, and the controls to move it. */
+.entry {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.entryCover {
+  display: block;
+}
+
+.entryBody {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.entryTitle {
+  font-size: var(--text-md);
+  font-variation-settings: 'opsz' 24;
+  overflow-wrap: anywhere;
+}
+
+.entryTitle a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.entryTitle a:hover {
+  text-decoration: underline;
+}
+
+.entryMeta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.rateLink {
+  font-size: var(--text-sm);
+}
+
+.entryControl {
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 1200px) {
+  .lists {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}

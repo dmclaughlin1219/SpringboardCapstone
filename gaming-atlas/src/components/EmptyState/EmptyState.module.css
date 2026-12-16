@@ -1,0 +1,37 @@
+.empty {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+  border: 1px dashed var(--color-rule);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.error {
+  border-style: solid;
+  border-left: 4px solid var(--color-accent-text);
+}
+
+/* Contours sit to the right and fade out before reaching the text. */
+.contours {
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent 35%, black 90%);
+}
+
+.title {
+  font-size: var(--text-xl);
+  font-variation-settings: 'SOFT' 60;
+  max-width: 28ch;
+}
+
+.body {
+  max-width: 52ch;
+  color: var(--color-text-muted);
+}
+
+.action {
+  margin-top: var(--space-2);
+}

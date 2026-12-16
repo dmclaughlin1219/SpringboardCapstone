@@ -1,0 +1,45 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--space-2) 2px 6px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition:
+    color var(--duration-settle) var(--ease-settle),
+    border-color var(--duration-settle) var(--ease-settle);
+}
+
+/* Icons use the full-strength hue; the text uses the AA-safe "-text" variant. */
+.icon {
+  flex: none;
+}
+
+.played {
+  color: var(--color-played-text);
+}
+
+.played .icon {
+  color: var(--color-played);
+}
+
+.playing {
+  color: var(--color-playing-text);
+}
+
+.playing .icon {
+  color: var(--color-playing);
+}
+
+.want_to_play {
+  color: var(--color-want-text);
+}
+
+.want_to_play .icon {
+  color: var(--color-want);
+}

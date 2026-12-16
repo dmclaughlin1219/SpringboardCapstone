@@ -1,0 +1,77 @@
+.shelf {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.link {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.link:hover .title {
+  text-decoration: underline;
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+.rating {
+  justify-self: start;
+}
+
+.empty {
+  padding: var(--space-4);
+  border: 1px dashed var(--color-rule);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+}
+
+.error {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent-text);
+}
+
+.more {
+  justify-self: start;
+}
+
+@media (min-width: 640px) {
+  .items {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .items {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1400px) {
+  .items {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}

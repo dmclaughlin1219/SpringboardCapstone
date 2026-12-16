@@ -1,0 +1,81 @@
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Terrain across the top of the page, fading out toward the bottom and the footer. */
+.contours {
+  z-index: -1;
+  mask-image: linear-gradient(to bottom, black 10%, transparent 80%);
+}
+
+.inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--page-gutter) var(--space-6);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.heading {
+  display: grid;
+  align-content: end;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+}
+
+.title {
+  font-size: clamp(var(--text-2xl), 6vw, var(--text-4xl));
+  font-variation-settings: 'SOFT' 60;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+}
+
+.caption {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-rule);
+  max-width: 34rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.intro {
+  max-width: 40ch;
+  font-size: var(--text-lg);
+}
+
+.sheet {
+  padding: var(--space-5);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+/* Wide screens: heading on the left taking more room, the form sheet on the right. */
+@media (min-width: 860px) {
+  .contours {
+    mask-image: linear-gradient(to right, black 15%, transparent 60%);
+  }
+
+  .inner {
+    grid-template-columns: 1.15fr 1fr;
+    gap: var(--space-7);
+    align-items: center;
+    padding-block: var(--space-7) var(--space-8);
+  }
+
+  .heading {
+    padding-block: var(--space-7);
+  }
+
+  .sheet {
+    justify-self: end;
+    width: 100%;
+    max-width: 34rem;
+    padding: var(--space-6);
+  }
+}

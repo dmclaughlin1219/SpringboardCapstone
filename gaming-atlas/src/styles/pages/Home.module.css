@@ -1,0 +1,323 @@
+/* ---- Hero: a stretch of contour map with the search box as the way in ---- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.heroContours {
+  z-index: -1;
+  mask-image: linear-gradient(to bottom, black 35%, transparent 78%);
+}
+
+/* One contour in the bare top-left corner. It fades before the headline. */
+.heroCorner {
+  display: none;
+}
+
+.heroInner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-7) var(--page-gutter) var(--space-6);
+}
+
+.heroTitle {
+  max-width: 11ch;
+  font-size: clamp(2.6rem, 8vw, 5.75rem);
+  font-weight: 600;
+  font-variation-settings:
+    'opsz' 144,
+    'SOFT' 70;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+}
+
+.heroCaption {
+  max-width: 36rem;
+  margin-top: var(--space-5);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-rule);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.heroSearch {
+  max-width: 36rem;
+  margin-top: var(--space-6);
+}
+
+.heroSearchLabel {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.heroSearchRow {
+  position: relative;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.heroSearchIcon {
+  position: absolute;
+  left: var(--space-4);
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.heroSearchInput {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-4) var(--space-2) 48px;
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--text-lg);
+}
+
+.heroSearchInput::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.heroSearchRow button {
+  min-height: 52px;
+}
+
+.heroInvite {
+  max-width: 36rem;
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+/* Wide screens: the lines fill the open right side and fade out across the headline. */
+@media (min-width: 900px) {
+  .heroContours {
+    mask-image: linear-gradient(to right, transparent 16%, black 58%);
+  }
+
+  .heroCorner {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: min(40rem, 44%);
+    height: 16rem;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom right, black 18%, transparent 72%);
+  }
+
+  .heroInner {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-7);
+  }
+}
+
+/* ---- Sections ---- */
+.sections {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-7) var(--page-gutter) 0;
+  display: grid;
+  gap: var(--space-8);
+}
+
+.section {
+  min-width: 0;
+}
+
+/* The house move: a big serif heading with a dense mono caption under it. */
+.sectionHead {
+  margin-bottom: var(--space-5);
+}
+
+.sectionTitle {
+  font-size: clamp(var(--text-2xl), 4vw, var(--text-3xl));
+  font-variation-settings:
+    'opsz' 72,
+    'SOFT' 50;
+  letter-spacing: -0.015em;
+}
+
+.sectionCaption {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.inlineEmpty {
+  max-width: 60ch;
+  color: var(--color-text-muted);
+}
+
+.more {
+  margin-top: var(--space-5);
+  font-weight: 600;
+}
+
+/* ---- Continue playing: a strip that scrolls sideways ----
+   Items are sized like the grid cards below. A fraction of the next item shows on
+   narrower screens so it's clear the strip scrolls. */
+.strip {
+  --visible: 2.3;
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.stripItem {
+  flex: 0 0 calc((100% - (var(--visible) - 1) * var(--space-4)) / var(--visible));
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .strip {
+    --visible: 4.3;
+  }
+}
+
+@media (min-width: 960px) {
+  .strip {
+    --visible: 6;
+  }
+}
+
+.stripLink {
+  display: grid;
+  gap: var(--space-3);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.stripTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 24;
+  line-height: 1.25;
+}
+
+.stripLink:hover .stripTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.stripMeta {
+  display: block;
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ---- Highest rated: the leader large, the rest in a grid ---- */
+.ranking {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rankItem {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  animation: rise var(--duration-settle) var(--ease-settle) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+.rank {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.leader {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 0.55fr);
+}
+
+.leader .rank {
+  color: var(--color-accent-text);
+}
+
+@media (min-width: 640px) {
+  .ranking {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .leader {
+    grid-template-columns: minmax(0, 0.5fr);
+  }
+}
+
+/* Wide screens: the leader takes a tall first column beside two rows of four. */
+@media (min-width: 960px) {
+  .ranking {
+    grid-template-columns: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr));
+    column-gap: var(--space-5);
+  }
+
+  .leader {
+    grid-column: 1;
+    grid-row: span 2;
+    grid-template-columns: 1fr;
+    padding-right: var(--space-4);
+    border-right: 1px solid var(--color-rule);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---- Recently reviewed: two columns of quotes, ruled apart ---- */
+.reviews {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.reviews > * {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-rule);
+}
+
+@media (min-width: 900px) {
+  .reviews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-7);
+  }
+}
+
+@media (min-width: 1400px) {
+  .reviews {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

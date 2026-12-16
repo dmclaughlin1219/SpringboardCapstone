@@ -1,0 +1,119 @@
+/* A signed journal entry: brass rule down the left, the score set apart like a stamp. */
+.entry {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--color-rule);
+  border-left: 4px solid var(--color-rating);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.mark {
+  color: var(--color-rating-edge);
+}
+
+.scoreNumber {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 144;
+  line-height: 1;
+  color: var(--color-rating-edge);
+}
+
+.text {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-variation-settings:
+    'opsz' 72,
+    'SOFT' 50;
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.body {
+  max-width: var(--measure);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-variation-settings: 'opsz' 14;
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.byline a {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.confirm {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px dashed var(--color-accent-text);
+  border-radius: var(--radius-sm);
+}
+
+.error {
+  font-weight: 600;
+  color: var(--color-accent-text);
+}
+
+.blank {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px dashed var(--color-rule);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 700px) {
+  .entry {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    column-gap: var(--space-6);
+  }
+
+  .score {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,121 @@
+.shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The distance from the window edge to where the type starts: the centering gap
+   outside the page measure, plus the gutter inside it. */
+.marginLeft,
+.marginRight {
+  display: none;
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  width: calc((100% - min(100%, var(--page-max))) / 2 + 18rem);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.marginLeft {
+  left: 0;
+  mask-image: linear-gradient(to right, black 42%, transparent);
+}
+
+.marginRight {
+  right: 0;
+  mask-image: linear-gradient(to left, black 42%, transparent);
+}
+
+.marginSheet {
+  position: relative;
+  height: 70vh;
+}
+
+@media (min-width: 800px) {
+  .marginLeft,
+  .marginRight {
+    display: block;
+  }
+}
+
+.main {
+  flex: 1;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.skip {
+  position: absolute;
+  z-index: 100;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+/*
+ * Survey rails: a fine rule down each page margin with tick marks every 16px and a
+ * longer tick every 96px, like the graduated border of a map sheet. Desktop only, and
+ * drawn in the rule color so they stay quiet structure, never noise.
+ */
+.rails {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .rails {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .railLeft,
+  .railRight {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    background-image:
+      linear-gradient(var(--color-rule), var(--color-rule)),
+      repeating-linear-gradient(to bottom, var(--color-rule) 0 1px, transparent 1px 96px),
+      repeating-linear-gradient(to bottom, var(--color-rule) 0 1px, transparent 1px 16px);
+    background-repeat: no-repeat, repeat-y, repeat-y;
+    background-size:
+      1px 100%,
+      12px 100%,
+      6px 100%;
+  }
+
+  .railLeft {
+    left: var(--space-4);
+    background-position:
+      0 0,
+      0 0,
+      0 0;
+  }
+
+  .railRight {
+    right: var(--space-4);
+    background-position:
+      100% 0,
+      100% 0,
+      100% 0;
+  }
+}

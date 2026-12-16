@@ -50,6 +50,7 @@ Enable gaming enthusiasts to
 - **External API:**
   - Steam Web API endpoints for game metadata, player counts, and aggregated review scores
   - Cached server-side (10-minute TTL) to avoid rate limits
+  - **Update:** I opted to use the API from Twitch and IGDB instead of Steam because it fit the needs of the project better. It does not include ratings and user reviews, but it is free to use and supplies the information for all of the games.
 - **Internal Data:**
   - Articles: Title, slug, body, coverImageURL, tags, authorId, createdAt
   - Users: username, email, hashedPassword, avatarURL, role (“admin” or “user”)

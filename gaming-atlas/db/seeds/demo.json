@@ -1,0 +1,485 @@
+{
+  "users": [
+    {
+      "username": "pixel_cartographer",
+      "bio": "Mapping every open world one side quest at a time.",
+      "platforms": ["ps5", "switch", "win"]
+    },
+    {
+      "username": "quietsavepoint",
+      "bio": "Story first, gameplay second, snacks third.",
+      "platforms": ["ps4", "ps5"]
+    },
+    {
+      "username": "retro_rhea",
+      "bio": "Grew up on the SNES. Still think Chrono Trigger is perfect.",
+      "platforms": ["snes", "switch", "win"]
+    },
+    {
+      "username": "speedrun_sam",
+      "bio": "Any% runner. Hollow Knight and Celeste are home.",
+      "platforms": ["win", "switch"]
+    },
+    {
+      "username": "couch_coop_kai",
+      "bio": "Mostly playing side by side with my partner on the couch.",
+      "platforms": ["switch", "ps5"]
+    },
+    {
+      "username": "lorehound",
+      "bio": "I read every item description.",
+      "platforms": ["ps5", "win"]
+    },
+    {
+      "username": "marisol_plays",
+      "bio": "Indie games, cozy games, and the occasional soulslike.",
+      "platforms": ["switch", "win", "ios"]
+    },
+    {
+      "username": "tactical_theo",
+      "bio": "CRPGs and strategy. Turn-based or bust.",
+      "platforms": ["win", "mac"]
+    },
+    {
+      "username": "jun_handheld",
+      "bio": "Switch on the train, PC at home.",
+      "platforms": ["switch", "win"]
+    },
+    {
+      "username": "nightshift_nadia",
+      "bio": "Horror at 2 a.m. is the only correct way to play it.",
+      "platforms": ["ps5", "series-x-s"]
+    },
+    {
+      "username": "old_guard_omar",
+      "bio": "PC gamer since Half-Life. Still mod everything.",
+      "platforms": ["win", "linux"]
+    },
+    {
+      "username": "bea_completionist",
+      "bio": "100% or it doesn't count.",
+      "platforms": ["ps5", "switch", "series-x-s"]
+    }
+  ],
+  "reviews": [
+    {
+      "user": "pixel_cartographer",
+      "game": "the-legend-of-zelda-breath-of-the-wild",
+      "rating": 5,
+      "platform": "switch",
+      "body": "The first open world where I stopped checking the map for icons and started looking at the horizon instead. Every hill hides something, and the physics let you solve problems in ways the designers clearly never planned. Weapon durability annoyed me for about five hours, then it became the reason I experimented with everything."
+    },
+    {
+      "user": "marisol_plays",
+      "game": "hades",
+      "rating": 5,
+      "platform": "switch",
+      "body": "Even dying moves the story forward, which is a brilliant fix for the roguelike grind. Every character is voiced and written with care, and the combat is so smooth I kept saying \"one more run\" at 1 a.m."
+    },
+    {
+      "user": "tactical_theo",
+      "game": "baldurs-gate-iii",
+      "rating": 5,
+      "platform": "win",
+      "body": "The closest a video game has come to a real tabletop session. Problems have five solutions, and the game remembers everything you did. Act 3 has some rough edges, but nothing else I've played gives you this much freedom."
+    },
+    {
+      "user": "speedrun_sam",
+      "game": "hollow-knight",
+      "rating": 5,
+      "platform": "switch",
+      "body": "Precise controls, a huge interconnected map, and bosses that are hard but always fair. I've put a few hundred hours into routing it and I still find new skips. The art and music are melancholy in the best way."
+    },
+    {
+      "user": "quietsavepoint",
+      "game": "the-last-of-us-part-ii",
+      "rating": 5,
+      "platform": "ps5",
+      "body": "Not an easy game to love, and I think that's the point. It made me uncomfortable on purpose and then made me understand the people I'd been fighting. The stealth encounters are some of the tensest I've ever played."
+    },
+    {
+      "user": "nightshift_nadia",
+      "game": "resident-evil-2",
+      "rating": 5,
+      "platform": "ps5",
+      "body": "Mr. X stomping through the police station is the scariest thing in modern horror. A smart remake: it keeps the puzzle-box map and the tense item management, and adds controls that don't fight you."
+    },
+    {
+      "user": "lorehound",
+      "game": "disco-elysium",
+      "rating": 5,
+      "platform": "win",
+      "body": "There is no combat and it's one of the most gripping games I've played. Your own skills argue with you. The writing is funny, sad, and political all at once: a detective story where the biggest mystery is you."
+    },
+    {
+      "user": "couch_coop_kai",
+      "game": "it-takes-two",
+      "rating": 5,
+      "platform": "ps5",
+      "body": "The best co-op game we've played together. Every chapter throws a brand-new mechanic at you and drops it before it gets old. You do need a second player, and that's the whole point."
+    },
+    {
+      "user": "retro_rhea",
+      "game": "chrono-trigger",
+      "rating": 5,
+      "platform": "snes",
+      "body": "Still the gold standard for the JRPG. No random battles, combo techs that make every party feel different, and a time-travel story that never gets confusing. Multiple endings and New Game+ in 1995 was wild."
+    },
+    {
+      "user": "old_guard_omar",
+      "game": "half-life-2",
+      "rating": 5,
+      "platform": "win",
+      "body": "The gravity gun, Ravenholm, the buggy along the coast. Twenty years later it still feels handcrafted in a way few shooters manage. Physics as gameplay, not decoration."
+    },
+    {
+      "user": "bea_completionist",
+      "game": "marvels-spider-man",
+      "rating": 4,
+      "platform": "ps4",
+      "body": "Swinging through Manhattan never gets old, which is lucky because I collected every backpack. The side activities get repetitive, but the final act of the story is great."
+    },
+    {
+      "user": "jun_handheld",
+      "game": "hollow-knight",
+      "rating": 4,
+      "platform": "switch",
+      "body": "Perfect for short commutes: a bench is never far away. I got lost more than I'd like, but buying the map in each area saved me."
+    },
+    {
+      "user": "pixel_cartographer",
+      "game": "elden-ring",
+      "rating": 5,
+      "platform": "ps5",
+      "body": "Takes the Souls formula and gives it room to breathe. Getting stuck on a boss is far less frustrating when you can ride off, explore a ruined castle, and come back two levels stronger. The Lands Between is the best-designed fantasy map I've explored."
+    },
+    {
+      "user": "speedrun_sam",
+      "game": "celeste",
+      "rating": 5,
+      "platform": "win",
+      "body": "The best-feeling platformer ever made. Madeline's dash is so responsive that every death feels like my fault. Assist mode is a model for accessibility, and the story about anxiety hit harder than I expected."
+    },
+    {
+      "user": "quietsavepoint",
+      "game": "god-of-war",
+      "rating": 5,
+      "platform": "ps4",
+      "body": "A story about a father learning to talk to his son, with an axe that comes back when you call it. The single-shot camera keeps every moment close. Atreus went from annoying to the heart of the game for me."
+    },
+    {
+      "user": "marisol_plays",
+      "game": "undertale",
+      "rating": 5,
+      "platform": "switch",
+      "body": "You can finish it without hurting anyone, and the game remembers what you did, even across saves. Funny, sweet, and surprisingly sharp about the way we play games."
+    },
+    {
+      "user": "tactical_theo",
+      "game": "star-wars-knights-of-the-old-republic",
+      "rating": 5,
+      "platform": "win",
+      "body": "Still the best Star Wars story outside the films. The twist lands even if you know it's coming. The real-time-with-pause combat is dated, but the companions carry it."
+    },
+    {
+      "user": "lorehound",
+      "game": "bloodborne",
+      "rating": 5,
+      "platform": null,
+      "body": "Gothic horror that slowly turns into cosmic horror, and the shift is handled perfectly. The story hides in item descriptions and architecture, and piecing it together is half the fun. Faster and more aggressive than Dark Souls, and better for it."
+    },
+    {
+      "user": "couch_coop_kai",
+      "game": "portal-2",
+      "rating": 5,
+      "platform": "switch",
+      "body": "The co-op campaign is a masterclass in puzzles that only work with two brains. Lots of yelling \"no, YOUR portal\" on our couch. The single-player story is great too."
+    },
+    {
+      "user": "old_guard_omar",
+      "game": "fallout-new-vegas",
+      "rating": 5,
+      "platform": "win",
+      "body": "The best-written Fallout by a mile. Factions you can betray, a war you can tip either way, and dialogue checks for every build. Install the community bug-fix patch and it's a masterpiece."
+    },
+    {
+      "user": "retro_rhea",
+      "game": "super-mario-world",
+      "rating": 5,
+      "platform": "snes",
+      "body": "Every level teaches you something and then tests it. The secret exits turn the world map into a puzzle box. I still catch myself humming the athletic theme."
+    },
+    {
+      "user": "nightshift_nadia",
+      "game": "silent-hill-2",
+      "rating": 5,
+      "platform": null,
+      "body": "Not really about monsters; it's about guilt. The fog, the radio static, and the soundtrack build a dread nothing else matches. The combat is clunky, and somehow that adds to it."
+    },
+    {
+      "user": "pixel_cartographer",
+      "game": "the-witcher-3-wild-hunt",
+      "rating": 5,
+      "platform": "win",
+      "body": "The side quests are better written than most games' main stories. The Bloody Baron questline alone is worth the price. Combat is just okay, but I never cared, because I always wanted to see what happened next."
+    },
+    {
+      "user": "bea_completionist",
+      "game": "horizon-zero-dawn",
+      "rating": 4,
+      "platform": "ps4",
+      "body": "Fighting robot dinosaurs with a bow is as good as it sounds, and Aloy's mystery kept me going. The human enemies and the climbing are the weak spots."
+    },
+    {
+      "user": "jun_handheld",
+      "game": "the-witcher-3-wild-hunt",
+      "rating": 4,
+      "platform": "switch",
+      "body": "That this runs on the Switch at all is a minor miracle. It's blurry in handheld mode, but having all of Velen on the train was worth it."
+    },
+    {
+      "user": "marisol_plays",
+      "game": "stardew-valley",
+      "rating": 5,
+      "platform": "ios",
+      "body": "My comfort game. I've started farms on three different devices. The phone version is great for a few minutes on a break."
+    },
+    {
+      "user": "speedrun_sam",
+      "game": "super-mario-odyssey",
+      "rating": 4,
+      "platform": "switch",
+      "body": "Pure joy. Capture opens up so many movement options, and the movement tech is deep enough to keep a speedrunning scene busy for years. Some kingdoms are padded with filler moons."
+    },
+    {
+      "user": "tactical_theo",
+      "game": "warcraft-iii-reign-of-chaos",
+      "rating": 5,
+      "platform": "win",
+      "body": "Hero units changed the RTS forever, and the campaign tells a real story across four factions. The map editor gave birth to an entire genre."
+    },
+    {
+      "user": "lorehound",
+      "game": "dark-souls",
+      "rating": 5,
+      "platform": "win",
+      "body": "Lordran's interconnected world is still unmatched; finding the elevator back to Firelink is a moment I'll never forget. Opaque on purpose, which won't be for everyone."
+    },
+    {
+      "user": "quietsavepoint",
+      "game": "uncharted-4-a-thiefs-end",
+      "rating": 4,
+      "platform": "ps4",
+      "body": "The best-looking game I played on PS4 and a fitting end for Nate. The set pieces are spectacular. The climbing between them started to drag in the second half."
+    },
+    {
+      "user": "couch_coop_kai",
+      "game": "stardew-valley",
+      "rating": 5,
+      "platform": "switch",
+      "body": "We bought it for a weekend and lost a month. Splitting the farm work, fishing, and mining between two people makes it even cozier."
+    },
+    {
+      "user": "nightshift_nadia",
+      "game": "dead-space",
+      "rating": 4,
+      "platform": null,
+      "body": "Cutting off limbs instead of aiming for the head is still a brilliant idea, and the Ishimura is a fantastic haunted house. The scares get predictable by the last chapters."
+    },
+    {
+      "user": "retro_rhea",
+      "game": "the-legend-of-zelda-a-link-to-the-past",
+      "rating": 5,
+      "platform": "snes",
+      "body": "The moment the Dark World opens up is one of the best twists in games. Tight dungeons, great items, and not a wasted screen."
+    },
+    {
+      "user": "old_guard_omar",
+      "game": "cyberpunk-2077",
+      "rating": 3,
+      "platform": "win",
+      "body": "Night City is incredible and the main story is genuinely good. The launch was a mess, and the systems around the story still feel shallow next to the best RPGs."
+    },
+    {
+      "user": "bea_completionist",
+      "game": "ori-and-the-blind-forest",
+      "rating": 5,
+      "platform": "switch",
+      "body": "Gorgeous, demanding, and paced perfectly. The escape sequences had my hands shaking, and the first ten minutes made me cry."
+    },
+    {
+      "user": "marisol_plays",
+      "game": "inside",
+      "rating": 4,
+      "platform": "switch",
+      "body": "Three hours of dread without a single word. The puzzles are never too hard, and the ending is the strangest thing I've seen in a game. I wish it were a little longer."
+    },
+    {
+      "user": "speedrun_sam",
+      "game": "portal",
+      "rating": 5,
+      "platform": "win",
+      "body": "Short, sharp, and perfect. Every test chamber teaches exactly one idea. GLaDOS is still the funniest villain in games."
+    },
+    {
+      "user": "lorehound",
+      "game": "nier-automata",
+      "rating": 4,
+      "platform": "win",
+      "body": "Don't stop after the first ending; that's when it actually starts. The philosophy can get heavy, but the soundtrack carries everything. Some side quests are fetch-quest filler."
+    },
+    {
+      "user": "tactical_theo",
+      "game": "dragon-age-origins",
+      "rating": 4,
+      "platform": "win",
+      "body": "Tactical, dark, and full of hard choices. Setting up custom party tactics is a pleasure. The Fade section goes on far too long."
+    },
+    {
+      "user": "couch_coop_kai",
+      "game": "rocket-league",
+      "rating": 4,
+      "platform": "switch",
+      "body": "Easy to pick up, impossible to master. Matches last five minutes, so \"one more\" is very dangerous. Online play gets intense fast."
+    },
+    {
+      "user": "jun_handheld",
+      "game": "celeste",
+      "rating": 5,
+      "platform": "switch",
+      "body": "Bite-size screens make it ideal for handheld play, and the controls feel just as sharp as on PC. The B-sides nearly broke me."
+    },
+    {
+      "user": "pixel_cartographer",
+      "game": "red-dead-redemption-2",
+      "rating": 4,
+      "platform": "win",
+      "body": "Stunning, slow, and deliberate. The camp, the weather, the way Arthur talks to his horse: the detail is absurd. It fights you on pacing, though, and some missions are so scripted that one wrong step means a restart."
+    },
+    {
+      "user": "quietsavepoint",
+      "game": "detroit-become-human",
+      "rating": 3,
+      "platform": "ps4",
+      "body": "The branching is genuinely impressive, and I loved seeing how differently chapters could play out. The writing is heavy-handed, though, and the androids-as-allegory never gets past the obvious."
+    },
+    {
+      "user": "retro_rhea",
+      "game": "final-fantasy-vii",
+      "rating": 4,
+      "platform": null,
+      "body": "The story and soundtrack hold up beautifully, and the blocky field models are charming now. Materia is a great system, but the translation is rough in places and the middle third wanders."
+    },
+    {
+      "user": "old_guard_omar",
+      "game": "half-life",
+      "rating": 5,
+      "platform": "win",
+      "body": "The opening tram ride taught a generation how to tell a story without cutscenes. It still holds up surprisingly well."
+    },
+    {
+      "user": "marisol_plays",
+      "game": "sekiro-shadows-die-twice",
+      "rating": 3,
+      "platform": "win",
+      "body": "Once the parry rhythm clicked, the fights felt like a dance. It took a long time to click, though, and some mid-game bosses were more frustrating than fun for me."
+    },
+    {
+      "user": "bea_completionist",
+      "game": "god-of-war-ragnarok",
+      "rating": 4,
+      "platform": "ps5",
+      "body": "Bigger in every way, with better combat, but also longer than it needs to be. Getting 100% took me about 70 hours and I enjoyed most of them."
+    }
+  ],
+  "ratings": [
+    { "user": "pixel_cartographer", "game": "portal-2", "rating": 5 },
+    { "user": "pixel_cartographer", "game": "horizon-zero-dawn", "rating": 4 },
+    { "user": "pixel_cartographer", "game": "the-elder-scrolls-v-skyrim", "rating": 4 },
+    { "user": "pixel_cartographer", "game": "grand-theft-auto-v", "rating": 4 },
+    { "user": "pixel_cartographer", "game": "hollow-knight", "rating": 4 },
+    { "user": "pixel_cartographer", "game": "assassins-creed-iv-black-flag", "rating": 4 },
+    { "user": "quietsavepoint", "game": "the-last-of-us", "rating": 5 },
+    { "user": "quietsavepoint", "game": "uncharted-2-among-thieves", "rating": 5 },
+    { "user": "quietsavepoint", "game": "life-is-strange", "rating": 4 },
+    { "user": "quietsavepoint", "game": "the-walking-dead", "rating": 5 },
+    { "user": "quietsavepoint", "game": "firewatch", "rating": 4 },
+    { "user": "retro_rhea", "game": "super-mario-64", "rating": 5 },
+    { "user": "retro_rhea", "game": "the-legend-of-zelda-ocarina-of-time", "rating": 5 },
+    { "user": "retro_rhea", "game": "super-mario-bros-3", "rating": 5 },
+    { "user": "retro_rhea", "game": "super-mario-bros", "rating": 4 },
+    { "user": "retro_rhea", "game": "celeste", "rating": 4 },
+    { "user": "speedrun_sam", "game": "hades", "rating": 5 },
+    { "user": "speedrun_sam", "game": "super-mario-64", "rating": 5 },
+    { "user": "speedrun_sam", "game": "hotline-miami", "rating": 4 },
+    { "user": "speedrun_sam", "game": "portal-2", "rating": 5 },
+    { "user": "speedrun_sam", "game": "doom", "rating": 5 },
+    { "user": "couch_coop_kai", "game": "left-4-dead-2", "rating": 4 },
+    { "user": "couch_coop_kai", "game": "borderlands-2", "rating": 4 },
+    { "user": "couch_coop_kai", "game": "minecraft-java-edition", "rating": 5 },
+    { "user": "couch_coop_kai", "game": "super-mario-odyssey", "rating": 5 },
+    { "user": "lorehound", "game": "elden-ring", "rating": 5 },
+    { "user": "lorehound", "game": "dark-souls-iii", "rating": 4 },
+    { "user": "lorehound", "game": "sekiro-shadows-die-twice", "rating": 5 },
+    { "user": "lorehound", "game": "the-witcher-3-wild-hunt", "rating": 5 },
+    { "user": "lorehound", "game": "hollow-knight", "rating": 5 },
+    { "user": "marisol_plays", "game": "celeste", "rating": 5 },
+    { "user": "marisol_plays", "game": "hollow-knight", "rating": 4 },
+    { "user": "marisol_plays", "game": "limbo", "rating": 4 },
+    { "user": "marisol_plays", "game": "firewatch", "rating": 3 },
+    { "user": "marisol_plays", "game": "the-legend-of-zelda-breath-of-the-wild", "rating": 5 },
+    { "user": "tactical_theo", "game": "mass-effect-2", "rating": 5 },
+    { "user": "tactical_theo", "game": "fallout-new-vegas", "rating": 5 },
+    { "user": "tactical_theo", "game": "starcraft", "rating": 5 },
+    { "user": "tactical_theo", "game": "diablo-ii", "rating": 4 },
+    { "user": "tactical_theo", "game": "disco-elysium", "rating": 5 },
+    { "user": "jun_handheld", "game": "hades", "rating": 5 },
+    { "user": "jun_handheld", "game": "stardew-valley", "rating": 4 },
+    { "user": "jun_handheld", "game": "undertale", "rating": 4 },
+    { "user": "jun_handheld", "game": "portal", "rating": 4 },
+    { "user": "nightshift_nadia", "game": "bloodborne", "rating": 5 },
+    { "user": "nightshift_nadia", "game": "the-last-of-us", "rating": 5 },
+    { "user": "nightshift_nadia", "game": "resident-evil-4", "rating": 5 },
+    { "user": "nightshift_nadia", "game": "the-last-of-us-part-ii", "rating": 4 },
+    { "user": "old_guard_omar", "game": "portal", "rating": 5 },
+    { "user": "old_guard_omar", "game": "counter-strike-global-offensive", "rating": 3 },
+    { "user": "old_guard_omar", "game": "bioshock", "rating": 5 },
+    { "user": "old_guard_omar", "game": "the-elder-scrolls-v-skyrim", "rating": 4 },
+    { "user": "old_guard_omar", "game": "mass-effect", "rating": 4 },
+    { "user": "bea_completionist", "game": "the-witcher-3-wild-hunt", "rating": 5 },
+    { "user": "bea_completionist", "game": "elden-ring", "rating": 4 },
+    { "user": "bea_completionist", "game": "hades", "rating": 5 },
+    { "user": "bea_completionist", "game": "stardew-valley", "rating": 5 },
+    { "user": "bea_completionist", "game": "red-dead-redemption-2", "rating": 5 }
+  ],
+  "lists": [
+    { "user": "pixel_cartographer", "game": "baldurs-gate-iii", "status": "playing" },
+    { "user": "pixel_cartographer", "game": "god-of-war-ragnarok", "status": "want_to_play" },
+    { "user": "quietsavepoint", "game": "god-of-war-ragnarok", "status": "playing" },
+    { "user": "quietsavepoint", "game": "disco-elysium", "status": "want_to_play" },
+    { "user": "retro_rhea", "game": "super-mario-galaxy", "status": "playing" },
+    { "user": "retro_rhea", "game": "hollow-knight", "status": "want_to_play" },
+    { "user": "speedrun_sam", "game": "elden-ring", "status": "playing" },
+    { "user": "speedrun_sam", "game": "disco-elysium", "status": "want_to_play" },
+    { "user": "couch_coop_kai", "game": "baldurs-gate-iii", "status": "playing" },
+    { "user": "couch_coop_kai", "game": "hades", "status": "want_to_play" },
+    { "user": "lorehound", "game": "baldurs-gate-iii", "status": "playing" },
+    { "user": "lorehound", "game": "silent-hill-2", "status": "want_to_play" },
+    { "user": "marisol_plays", "game": "elden-ring", "status": "playing" },
+    { "user": "marisol_plays", "game": "disco-elysium", "status": "want_to_play" },
+    { "user": "tactical_theo", "game": "cyberpunk-2077", "status": "playing" },
+    { "user": "tactical_theo", "game": "nier-automata", "status": "want_to_play" },
+    { "user": "jun_handheld", "game": "super-mario-odyssey", "status": "playing" },
+    { "user": "jun_handheld", "game": "inside", "status": "want_to_play" },
+    { "user": "nightshift_nadia", "game": "elden-ring", "status": "playing" },
+    {
+      "user": "nightshift_nadia",
+      "game": "metal-gear-solid-v-the-phantom-pain",
+      "status": "want_to_play"
+    },
+    { "user": "old_guard_omar", "game": "baldurs-gate-iii", "status": "playing" },
+    { "user": "old_guard_omar", "game": "hades", "status": "want_to_play" },
+    { "user": "bea_completionist", "game": "it-takes-two", "status": "playing" },
+    { "user": "bea_completionist", "game": "hollow-knight", "status": "want_to_play" }
+  ]
+}
